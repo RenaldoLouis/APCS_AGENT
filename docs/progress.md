@@ -1,5 +1,13 @@
 # APCS Project — Progress Tracker
 
+## 2026-12-06 — Shared website and homepage content editor
+
+Added **Website Content** to the Admin Dashboard for bilingual shared and homepage content. The editor supports draft, same-origin homepage preview, publish, restore, and Firebase Storage image uploads. Preserved bundled and feed defaults for unset values. Fixed persistence and authorization for the legacy copyright setting. Added backend-only rules for website content snapshots. [Owner walkthrough](WEBSITE_CONTENT_STAGE_2_WALKTHROUGH.md).
+
+## 2026-12-06 — Website content and ticketing inventory
+
+Mapped the public page sources, existing admin controls and gaps in event selection, checkout, payment and redemption for the February handoff. The owner confirmed Paper.id and manual bank transfer for the Gala rehearsal. Deployed content and account access still need the owner walkthrough. [Inventory and walkthrough](WEBSITE_CONTENT_AND_TICKETING_INVENTORY.md).
+
 ## 2026-10-26 — Pre-push backend tests run each runner on its own files
 
 The `pre-push` hook failed in `apcs_service`: Jest 30 collects `.test.cjs` files, so the three `node:test` script tests (two from `add orchestra session`, one from the seat map work) were reported as "must contain at least one test", with open-handle warnings. `apcs_service/package.json` now excludes `scripts/` from Jest, and `npm test` also runs `npm run test:scripts` (`node --test scripts/*.test.cjs`), so script tests stay in the push gate. Verification: the full hook exits 0 with backend Jest **4 suites / 40 tests**, script tests **14/14**, and frontend **33 suites / 460 tests**. No test was changed or skipped. Documented in [TESTING.md](TESTING.md#pre-push-unit-tests).

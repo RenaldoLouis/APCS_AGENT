@@ -150,3 +150,9 @@ _Avoid_: Performer bonus per booking
 **Venue layout lock**:
 The point at which any numbered seat exists for a venue and its rows, capacities and ticket tiers can no longer be edited. Publication alone does not trigger the lock. Venue name and image remain editable.
 _Avoid_: Publication lock, only occupied seats lock
+
+**Selling event**:
+The event currently open to new ticket purchases through the public APCS ticket page. At most one event can sell at a time. Other events can be prepared and their existing bookings can still be serviced.
+
+**Gala general admission**:
+A public Gala ticket that grants admission without a numbered chair. Buyers can purchase directly without a competition performance or winner eligibility.

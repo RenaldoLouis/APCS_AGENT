@@ -1215,6 +1215,14 @@ Ticketing additionally reads `currentEventId` and `ticketEligibility: { enabled,
 
 ---
 
+### Website content snapshots
+
+`websiteContent/site` stores a draft, the published snapshot, the previous published snapshot, and a monotonically increasing revision. The Express API exposes only the published snapshot publicly. Admin reads, saves, publishes, restores and uploads use the existing Firebase-token and whitelist check. Firestore rules exclude the collection from client access so all publication and validation go through the API.
+
+The frontend fetches the published snapshot through DataContext. Localized values override existing English and Indonesian defaults by field. The homepage preview renders the existing route in a same-origin iframe and receives the draft in memory. The backend writes uploaded JPEG, PNG and WebP files to the existing Firebase Storage bucket under `website-content/` and returns the download URL. Each upload is limited to 700 KB. Published and previous snapshots retain their media URLs for restore.
+
+See the [Website Content walkthrough](WEBSITE_CONTENT_STAGE_2_WALKTHROUGH.md) for the API contract and manual verification.
+
 ## 3. Public Ticket Booking Flow
 
 Confirmed requirements from the audit follow-up: admins assign tickets without seat selection from Seat Occupancy only after confirmed payment; standalone paid Masterclass tickets remain attached to the customer-selected session; admins assign all complimentary Masterclass passes from one booking to the same specific session after booking through the Masterclass Assignments page; Masterclass sessions have no attendee limit for now; the extra winner orchestra ticket is allowed once per winning performance per orchestra session, with an ensemble counted as one performance regardless of member count; reserved orchestra rows are exclusively for winners’ complimentary tickets, and all complimentary seats must remain within these rows for both customer selection and admin assignment. See [the flow document](SEAT_BOOKING_FLOW.md) for confirmed decisions and remaining implementation work. An unpaid booking that expires must restore eligibility to claim the extra winner ticket on retry, subject to remaining quota and reserved-row capacity. No new collection is introduced for Masterclass assignments; the nested booking field is used.
