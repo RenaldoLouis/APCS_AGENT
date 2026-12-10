@@ -1,5 +1,13 @@
 # APCS Project — Progress Tracker
 
+## 2026-12-10 — Website Content for About and Contact Us
+
+Added prefilled bilingual editors for About and Contact Us, including the company story, founder, guest artists, ensembles and notable jurists. Added both pages to draft preview. Contact Us uses existing enquiry storage and disables submission in draft preview. [Owner walkthrough](WEBSITE_CONTENT_STAGE_3_WALKTHROUGH.md).
+
+## 2026-12-07 — Prefill Website Content with current site values
+
+Shared website, Landing and Home now show their current values in the editor. Saved draft edits take precedence, and ordinary saves preserve inherited values as fallbacks. Current event banners, jury highlights and sponsor logos can be edited from their existing lists. [Owner walkthrough](WEBSITE_CONTENT_STAGE_2_WALKTHROUGH.md).
+
 ## 2026-12-06 — Shared website and homepage content editor
 
 Added **Website Content** to the Admin Dashboard for bilingual shared and homepage content. The editor supports draft, same-origin homepage preview, publish, restore, and Firebase Storage image uploads. Preserved bundled and feed defaults for unset values. Fixed persistence and authorization for the legacy copyright setting. Added backend-only rules for website content snapshots. [Owner walkthrough](WEBSITE_CONTENT_STAGE_2_WALKTHROUGH.md).
