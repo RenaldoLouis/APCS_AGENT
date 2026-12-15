@@ -159,3 +159,6 @@ A public Gala ticket that grants admission without a numbered chair. Buyers can 
 
 **Event draft**:
 A proposed ticketing event with its own setup and no ticket sales, live inventory or bookings. It can start from a competition or general-admission preset, or from reusable settings copied from a compatible event.
+
+**Sale changeover**:
+Changing which competition the public ticket link sells. Pending and paid bookings remain with their original event.

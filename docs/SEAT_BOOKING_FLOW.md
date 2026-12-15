@@ -1,5 +1,9 @@
 # Seat Booking and Ticketing Flow Architecture
 
+## 2026-12-15 — Competition ticket sales and changeover
+
+The public checkout sends the selling event ID and sale revision for discovery, seat selection and checkout. The booking transaction rereads the selector, event sale dates, daily eligibility and schedule readiness before reserving inventory. If the event or sale revision changed, the cart must refresh. Payments, releases and staff servicing continue to use the booking’s stored event. See the [competition sales walkthrough](TICKETING_SALES_CHANGEOVER_WALKTHROUGH.md).
+
 ## 2026-10-26 — Download a session seat map image
 
 **Seat Occupancy → View Layout → Download image** saves a PNG of the venue's uploaded SVG for the open venue/date/time. A seat is grey when its chair is `booked`, `reserved`, `locked` or `blocked`, or when its tier shows zero in **Actual ticket availability**: tickets without a seat number still use tier capacity, so the image never shows a chair nobody can buy. Other seats keep the SVG's tier colour. The header shows venue, date, display time (WIB), tickets left per tier and the snapshot time of the loaded layout; a legend explains Presto, Allegro and Not available.

@@ -1,5 +1,9 @@
 # APCS Ticketing System Guide
 
+## 2026-12-15 — Competition ticket sales and changeover
+
+In **Ticket Settings → Event drafts**, prepare a competition event and complete the existing planning and numbered-seat checks. The **Competition sales** panel checks readiness and opens, pauses or switches the event served from the existing public link. Sale dates and daily eligibility use Jakarta time. Refer to the [competition sales walkthrough](TICKETING_SALES_CHANGEOVER_WALKTHROUGH.md).
+
 ## 2026-10-26 — Download a seat map image for a session
 
 Open **Seat Occupancy → View Layout** for a competition session and select **Download image**. You get a PNG of the venue map with the venue, date, time, tickets left per category and the time the layout was loaded. Grey seats are not available: booked, held in checkout, reserved, blocked, or in a category with zero tickets left. Gold (Presto) and blue (Allegro) seats can still be sold. Select **Refresh layout & availability** first when you need the latest state; the image shows the layout as loaded.

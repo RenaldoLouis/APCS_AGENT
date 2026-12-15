@@ -1,5 +1,9 @@
 # APCS Project — Architecture & Data Structure
 
+## 2026-12-15 — Competition ticket sales and changeover
+
+Step 6 adds a backend-managed `systemSettings/global.ticketSales` selector with event ID, open/paused state, revision, legacy event ID and change metadata. Before initialization, the selector derives from `currentEventId` for existing events. Preparing a competition creates `events/{eventId}` with `ticketSaleSetup` and a draft `competitionSessionPlans/{eventId}` after verifying the ID has no existing plan, assignments, seats or bookings. A managed event cannot sell via the legacy fallback. Protected admin endpoints at `/ticket-sales` inspect and change sales and `/ticket-sales/:eventId/prepare` creates the event and plan transactionally. Managed schedule edits bump the selector revision when they affect the selected event. Rules protect both new fields from client mutation. Checkout binds requests to the event and revision and rechecks sale settings transactionally before hold creation. Existing bookings, payment reconciliation and staff reports stay event-scoped. See the [competition sales walkthrough](TICKETING_SALES_CHANGEOVER_WALKTHROUGH.md).
+
 ## 2026-10-26 — Seat map image download in Seat Occupancy
 
 `GET /api/v1/apcs/venue-settings/:eventId/:venueId/seat-map` (`requireTicketingAdmin`) → `VenueController.getSeatMap` → `VenueSeatMapService.getVenueSeatMap`. It reads `events/{eventId}.venues[].imageUrl`, fetches only `https://firebasestorage.googleapis.com/v0/b/...` URLs (no client-supplied URL, no redirects, 2 MB, 15 s) and returns `{ venueId, venueLabel, svg }`. Errors: 400 invalid IDs, 404 event/venue, 409 missing or non-SVG image, 502 download failure. The proxy exists because Firebase Storage sends no CORS headers; `<img>` display is unaffected.

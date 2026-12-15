@@ -1,5 +1,9 @@
 # APCS Project — Progress Tracker
 
+## 2026-12-15 — Competition ticket sales and changeover
+
+Implemented competition event preparation, event selection in existing planning and ticket administration screens, and readiness, open, pause and switch controls for the public ticket link. Checkout revalidates the selling event, sale revision and eligibility before holding inventory. The [manual walkthrough](TICKETING_SALES_CHANGEOVER_WALKTHROUGH.md) covers a stale cart, a delayed payment and historical reporting. Browser acceptance and the live rehearsal remain pending.
+
 ## 2026-12-15 — Private ticket event drafts
 
 Added competition and general-admission event draft setup in Ticket Settings. Admins can seed from compatible configuration, configure venues and sales settings, and use the setup checklist. Updates are revision-checked. Active sales, inventory and existing bookings continue through their existing paths. [Owner walkthrough](TICKETING_EVENT_DRAFTS_WALKTHROUGH.md).
