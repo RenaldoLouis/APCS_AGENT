@@ -1,5 +1,9 @@
 # APCS Project — Progress Tracker
 
+## 2026-12-10 — Website Content for Gallery, Achievers and Registration
+
+Added bilingual Gallery album and media controls, public Achievers display settings, and Registration and Login presentation controls. Reused existing feeds and operational registration data. Added the published closed-notice scenario and manual test instructions. [Owner walkthrough](WEBSITE_CONTENT_STAGE_4_WALKTHROUGH.md).
+
 ## 2026-12-10 — Website Content for About and Contact Us
 
 Added prefilled bilingual editors for About and Contact Us, including the company story, founder, guest artists, ensembles and notable jurists. Added both pages to draft preview. Contact Us uses existing enquiry storage and disables submission in draft preview. [Owner walkthrough](WEBSITE_CONTENT_STAGE_3_WALKTHROUGH.md).
