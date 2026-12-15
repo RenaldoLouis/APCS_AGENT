@@ -1,5 +1,9 @@
 # APCS Project — Progress Tracker
 
+## 2026-12-15 — General admission and event isolation
+
+Implemented Gala general admission with event-specific price, quantity, cap, Paper.id, manual bank transfer, event-scoped redemption and separate competition registration. Added a [two-event test and owner rehearsal walkthrough](GALA_GENERAL_ADMISSION_WALKTHROUGH.md).
+
 ## 2026-12-15 — Competition ticket sales and changeover
 
 Implemented competition event preparation, event selection in existing planning and ticket administration screens, and readiness, open, pause and switch controls for the public ticket link. Checkout revalidates the selling event, sale revision and eligibility before holding inventory. The [manual walkthrough](TICKETING_SALES_CHANGEOVER_WALKTHROUGH.md) covers a stale cart, a delayed payment and historical reporting. Browser acceptance and the live rehearsal remain pending.

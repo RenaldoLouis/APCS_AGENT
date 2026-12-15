@@ -1,5 +1,9 @@
 # APCS Ticketing System Guide
 
+## 2026-12-15 — General admission and event isolation
+
+Prepare Gala from a general-admission draft, then open it from **Ticket sales**. Paper.id and bank transfer use the same capacity pool. Review paid bookings, exports and redemption under the Gala event ID. Use the [Gala walkthrough](GALA_GENERAL_ADMISSION_WALKTHROUGH.md) for setup, checkout and the competition cross-check.
+
 ## 2026-12-15 — Competition ticket sales and changeover
 
 In **Ticket Settings → Event drafts**, prepare a competition event and complete the existing planning and numbered-seat checks. The **Competition sales** panel checks readiness and opens, pauses or switches the event served from the existing public link. Sale dates and daily eligibility use Jakarta time. Refer to the [competition sales walkthrough](TICKETING_SALES_CHANGEOVER_WALKTHROUGH.md).

@@ -1,5 +1,9 @@
 # Seat Booking and Ticketing Flow Architecture
 
+## 2026-12-15 — General admission and event isolation
+
+A Gala cart uses the configured event venue, date and time with the admission ticket tier. Checkout rechecks the selling event, sale revision, product, price and admission cap inside the same transaction that reserves quantity. General admission never locks numbered seats or creates orchestra entitlements. The existing provider-confirmed expiry and staff release use the booking’s saved admission reservation. Payment after a switch still applies to the booking’s original event. See the [two-event rehearsal](GALA_GENERAL_ADMISSION_WALKTHROUGH.md).
+
 ## 2026-12-15 — Competition ticket sales and changeover
 
 The public checkout sends the selling event ID and sale revision for discovery, seat selection and checkout. The booking transaction rereads the selector, event sale dates, daily eligibility and schedule readiness before reserving inventory. If the event or sale revision changed, the cart must refresh. Payments, releases and staff servicing continue to use the booking’s stored event. See the [competition sales walkthrough](TICKETING_SALES_CHANGEOVER_WALKTHROUGH.md).
