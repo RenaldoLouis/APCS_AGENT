@@ -1377,6 +1377,10 @@ Invoice Paid is the normal fulfillment signal; Payment In processing is outside 
 
 No collections or application data flow were changed by this review. Documentation now includes the existing fourth collection (`ticketCheckoutKeys`) and corrects earlier broad ownership, exactly-once refund, Masterclass assignment, and payment-URL statements. Measured offline result: 49 baseline passes plus 9 failing follow-up safety checks.
 
+### Ticket event drafts
+
+`ticketEventDrafts/{eventId}` holds private draft settings, their preset, and a revision. Only the protected admin API exposes the collection. Direct client access is denied. Creation checks the draft and live event IDs in one transaction. Updates validate the setup against its preset and reject stale revisions. Copying selects reusable venue, tier and branding fields. The screen does not copy operational inventory or write to the live event or global settings. [Event draft walkthrough](TICKETING_EVENT_DRAFTS_WALKTHROUGH.md).
+
 ### Follow-up implementation — 8 September 2026
 
 The implementation repair changes the existing ticketing records, not the collection set. `ticketCheckoutKeys` now additionally stores `requestFingerprint`, a normalized event-scoped cart identity. A key can replay only its matching pending checkout; terminal attempts and changed carts do not return a payment URL as a successful new checkout.

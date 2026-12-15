@@ -1,5 +1,9 @@
 # APCS Project — Progress Tracker
 
+## 2026-12-15 — Private ticket event drafts
+
+Added competition and general-admission event draft setup in Ticket Settings. Admins can seed from compatible configuration, configure venues and sales settings, and use the setup checklist. Updates are revision-checked. Active sales, inventory and existing bookings continue through their existing paths. [Owner walkthrough](TICKETING_EVENT_DRAFTS_WALKTHROUGH.md).
+
 ## 2026-12-10 — Website Content for Gallery, Achievers and Registration
 
 Added bilingual Gallery album and media controls, public Achievers display settings, and Registration and Login presentation controls. Reused existing feeds and operational registration data. Added the published closed-notice scenario and manual test instructions. [Owner walkthrough](WEBSITE_CONTENT_STAGE_4_WALKTHROUGH.md).

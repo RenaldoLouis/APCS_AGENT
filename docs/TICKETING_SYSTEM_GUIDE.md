@@ -750,3 +750,6 @@ Follow the [manual walkthrough](TICKETING_FREE_SEATING_WALKTHROUGH_2026-09-19.md
 The two paid staging bookings are linked to the current event, including one real eligible winning performance. Treat them as test records when interpreting attendance or reports. Do not delete a paid booking through an unpaid-inventory release shortcut; reconcile the test records with the normal administrative process.
 
 See [technical flow](SEAT_BOOKING_FLOW.md), [architecture](architecture.md), [progress](progress.md), and [the historical ticketing audit](TICKETING_AUDIT_2026-09-06.md) for the preserved payment/recovery limitations. Never use the test occupancy reset utility against customer bookings.
+## Prepare a future ticketed event
+
+Open **Ticket Settings → Event drafts** to create and save a private draft. Choose **Competition** for numbered-seat preparation or **General admission** for a single venue with an admission cap and ticket price. Optionally copy from a compatible event. Setup checks show what is still missing. Existing sales and prior bookings continue through the current workflow. [Event draft walkthrough](TICKETING_EVENT_DRAFTS_WALKTHROUGH.md).

@@ -156,3 +156,6 @@ The event currently open to new ticket purchases through the public APCS ticket 
 
 **Gala general admission**:
 A public Gala ticket that grants admission without a numbered chair. Buyers can purchase directly without a competition performance or winner eligibility.
+
+**Event draft**:
+A proposed ticketing event with its own setup and no ticket sales, live inventory or bookings. It can start from a competition or general-admission preset, or from reusable settings copied from a compatible event.
