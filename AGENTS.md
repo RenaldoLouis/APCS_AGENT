@@ -3,13 +3,12 @@
 ## 🚫 Restricted Commands
 - **NEVER** run `npm run start`.
 - **NEVER** run `npm run build`.
-- **NEVER** create Git commits or push changes to any remote. Always leave changes uncommitted for the user to review and commit manually.
+- Leave changes uncommitted by default. An explicit request to push to `master` authorizes committing or merging the requested changes and pushing them to `origin/master` without another confirmation. A manual deployment requires a separate request.
 - **ALWAYS** use `yarn` for installing dependencies in the frontend (`apcs_web`).
 - **ALWAYS** use `npm` for installing dependencies in the backend (`apcs_service`).
 
-## 🚫 Restricted Verification
-- **NEVER** launch or use a local browser (browser subagent, Playwright MCP, etc.) to verify UI changes. Verify correctness through code review and logical reasoning only.
-- The user will manually verify all UI/UX changes in their own browser. Creating a **walkthrough artifact** is sufficient for verification guidance.
+## UI Verification
+- Use a browser to verify user-facing changes when practical. Check the affected workflow in the local or test environment and report any steps you could not verify.
 
 
 ## 🛠 Tech Stack & Architecture
