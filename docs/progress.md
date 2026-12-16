@@ -1,5 +1,9 @@
 # APCS Project — Progress Tracker
 
+## 2026-12-17 — Firebase initialization during development refresh
+
+Webpack can reload the Firebase module while the browser still holds the initialized app. Development reloads reuse that app and skip reattaching the Firestore emulator. This prevents Firebase option changes from leaving Analytics and the API module unavailable on Home and Admin Dashboard.
+
 ## 2026-12-17 — Retired frontend Firebase Hosting configuration
 
 Removed the GitHub Actions workflows for live and preview Firebase Hosting deploys and the frontend Hosting configuration. Production web hosting uses the manual Rumahweb cPanel process.
