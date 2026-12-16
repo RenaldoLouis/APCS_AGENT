@@ -1,5 +1,17 @@
 # APCS Project — Progress Tracker
 
+## 2026-12-17 — Sponsor uploads use AWS S3
+
+The Sponsors modal uploads new logos to `sponsorlogo/website-content/` from both production and localhost. The public homepage uses the published sponsor list. The legacy feed skips the upload prefix so uploads alone do not add logos to Home. Verified a local-mode S3 upload, retrieval and removal of the temporary test object.
+
+## 2026-12-17 — Bulk sponsor logo upload and thumbnails
+
+The Add sponsor modal accepts several logos at once and reports failures by filename. Admins can add successful uploads to the draft together. Sponsor logos in the admin list and upload modal fit inside a 96 × 64 px thumbnail with their original proportions.
+
+## 2026-12-16 — Sponsor logo upload
+
+Website Content shows sponsor logo thumbnails and an **Add sponsor** upload modal. The editor appends uploaded logos to the draft list. [Owner walkthrough](WEBSITE_CONTENT_STAGE_2_WALKTHROUGH.md).
+
 ## 2026-12-15 — General admission and event isolation
 
 Implemented Gala general admission with event-specific price, quantity, cap, Paper.id, manual bank transfer, event-scoped redemption and separate competition registration. Added a [two-event test and owner rehearsal walkthrough](GALA_GENERAL_ADMISSION_WALKTHROUGH.md).

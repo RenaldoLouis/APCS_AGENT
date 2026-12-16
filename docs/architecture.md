@@ -1227,11 +1227,13 @@ Ticketing additionally reads `currentEventId` and `ticketEligibility: { enabled,
 
 `websiteContent/site` stores a draft, the published snapshot, the previous published snapshot, and a monotonically increasing revision. The Express API exposes only the published snapshot publicly. Admin reads, saves, publishes, restores and uploads use the existing Firebase-token and whitelist check. Firestore rules exclude the collection from client access so all publication and validation go through the API.
 
-The frontend fetches the published snapshot through DataContext. Localized values override existing English and Indonesian defaults by field. The homepage preview renders the existing route in a same-origin iframe and receives the draft in memory. The backend writes uploaded JPEG, PNG and WebP files to the existing Firebase Storage bucket under `website-content/` and returns the download URL. Each upload is limited to 700 KB. Published and previous snapshots retain their media URLs for restore.
+The frontend fetches the published snapshot through DataContext. Localized values override existing English and Indonesian defaults by field. The homepage preview renders the existing route in a same-origin iframe and receives the draft in memory. The backend validates uploaded JPEG, PNG and WebP files up to 700 KB. General Website Content images use Firebase Storage. Sponsor uploads use the AWS S3 `sponsorlogo` bucket under `website-content/` and return a stable HTTPS image URL. Published and previous snapshots retain their media URLs for restore.
 
 See the [Website Content walkthrough](WEBSITE_CONTENT_STAGE_2_WALKTHROUGH.md) for the API contract and manual verification.
 
 The Website Content editor fills unset inputs from the current translation files, bundled artwork, System Settings and homepage sponsor feed. It serializes only overrides. Editing an inherited list starts from the items currently displayed on the site. Curated event and jury images use stable references to bundled assets so edited lists survive frontend rebuilds. A section image can override alt text alone while keeping its current artwork.
+
+The Sponsors editor uses a dedicated authenticated sponsor upload endpoint. It uses the server's configured AWS upload credentials in both local and production mode. The legacy sponsor feed skips the upload prefix so new logos appear on Home only through a published content snapshot. Local draft and publish actions use the Firestore emulator when enabled.
 
 The same content snapshot holds About page and profile overrides, and Contact Us presentation fields. About profile lists preserve bundled portrait references and render in the existing page sections. Contact Us preview disables submission. The live form continues writing its existing payload to `conctactUsSubmitted`. [About and Contact walkthrough](WEBSITE_CONTENT_STAGE_3_WALKTHROUGH.md).
 
