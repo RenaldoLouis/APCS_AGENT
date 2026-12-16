@@ -181,7 +181,7 @@ unset REACT_APP_FIRESTORE_MODE APCS_FIRESTORE_MODE FIRESTORE_EMULATOR_HOST
 
 Also remove those overrides from production `.env` files, CI settings and the backend host/process manager; `unset` in one shell does not edit those other environments. Supply `REACT_APP_ENV=production` to the frontend build itself: changing it only after building cannot change the already-generated browser bundle. An unset `REACT_APP_ENV` defaults to the localhost API even in a production build.
 
-Both frontend Firebase Hosting workflows (`firebase-hosting-merge.yml` and `firebase-hosting-pull-request.yml`) now explicitly set `REACT_APP_ENV: production` and `REACT_APP_FIRESTORE_MODE: ''` on their build steps. The preview workflow also uses the hosted API and live Firestore; it is not a local database sandbox. Retain the required Firebase API key/build configuration and deployment credentials in the CI environment. These workflow changes do not deploy anything until the user commits/pushes and the workflow runs.
+Build the production frontend with the values above and deploy it manually through Rumahweb cPanel. The frontend repository has no Firebase Hosting workflow or Hosting configuration.
 
 Backend production startup remains the existing Express process, with `NODE_ENV=production`, the backend emulator variables absent, and the existing service-account credentials. For a direct terminal launch from `apcs_service`, that is:
 

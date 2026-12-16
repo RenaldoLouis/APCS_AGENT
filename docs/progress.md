@@ -1,5 +1,9 @@
 # APCS Project — Progress Tracker
 
+## 2026-12-17 — Retired frontend Firebase Hosting configuration
+
+Removed the GitHub Actions workflows for live and preview Firebase Hosting deploys and the frontend Hosting configuration. Production web hosting uses the manual Rumahweb cPanel process.
+
 ## 2026-12-17 — Sponsor uploads use AWS S3
 
 The Sponsors modal uploads new logos to `sponsorlogo/website-content/` from both production and localhost. The public homepage uses the published sponsor list. The legacy feed skips the upload prefix so uploads alone do not add logos to Home. Verified a local-mode S3 upload, retrieval and removal of the temporary test object.
