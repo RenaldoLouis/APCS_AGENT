@@ -1,5 +1,21 @@
 # Finale Orchestra rundown email — approved attachment and dummy review
 
+## Send to any email with a general greeting
+
+Added 26 October 2026. Open **Session Assignment → Email Assigned Registrants → Send to Any Email**. Enter one email address, review the email/PDF in the confirmation, then choose **Send Rundown Email**. Both HTML and plain text start with **Hello,**. The existing subject, remaining body, APCS branding and approved rundown attachment are reused. No saved registrant row needs to be selected; the address is used for this send only and is not saved as a contact. Existing bulk emails and row-level resends stay personalized.
+
+The action requires the current approved client PDF, its successful same-version approved dummy receipt and enabled client delivery. It can be used before any bulk campaign starts or after one finishes; active/blocked unfinished bulk work must finish first. If the backend is older, refresh after releasing/restarting the updated backend. The existing dummy still uses Alex Example; inspect the general preview in the new dialog as well.
+
+Manual acceptance:
+
+1. Open the new dialog and check that its address starts blank, its preview says **Hello,**, and its PDF matches the main preview. Cancel and reopen: the address must be cleared and no send occurs.
+2. With an explicitly authorized test mailbox, enter one address and confirm once. It should receive one generally greeted message and the existing PDF. Double clicking must not send twice. Saved roster rows and campaign counts must stay unchanged.
+3. Try an invalid address or a list of addresses. Validation must prevent sending. A disabled worker, missing/stale dummy, unapproved PDF or active bulk campaign must keep the action unavailable.
+4. With a fake SMTP failure/lost acknowledgement, expect a warning to check delivery and no automatic retry. A repeat request UUID must not send again; a fresh request to the same normalized general address is blocked for three minutes.
+5. Check that ordinary row resend still greets the saved performer, bulk still uses all saved recipients, and close/reopen/event switching clears the general draft. SMTP acceptance alone does not prove inbox receipt.
+
+Agent verification uses fake database/mail and source/callback checks. Rendered UI, deployed authorization and real inbox delivery remain owner acceptance. No real email is sent by implementation or automated tests.
+
 ## Send once to a different email address
 
 In the selected row's **Resend to this recipient only?** dialog, **Email** is now an editable field. It starts with the saved campaign address; replace it with the intended single mailbox and select **Resend to This Recipient**. The existing performer greeting and rundown PDF go only to that entered address for this request. The alternate address is not saved as a contact or written to Firestore; the row continues showing its historical campaign email afterward. Registrant Data, ticket purchases, bulk counts and original campaign delivery history are unchanged. Canceling or finishing successfully clears the typed draft. Errors retain it for review; no automatic resend runs.

@@ -12,6 +12,168 @@ Prepare Gala from a general-admission draft, then open it from **Ticket sales**.
 
 In **Ticket Settings → Event drafts**, prepare a competition event and complete the existing planning and numbered-seat checks. The **Competition sales** panel checks readiness and opens, pauses or switches the event served from the existing public link. Sale dates and daily eligibility use Jakarta time. Refer to the [competition sales walkthrough](TICKETING_SALES_CHANGEOVER_WALKTHROUGH.md).
 
+## 2026-12-04 — Download the Public Customers list
+
+Select the event in **Public Customers**, apply any search or filters, then open **Export Customers**. Choose **Download PDF (all matching records)** for the list or use the two Excel options to download paid ticket-only and paid documentation purchases as separate files. Downloads cover every matching page and preserve each saved buyer note. The documentation workbook includes both offline documentation-only entries and any paid ticket with an identified documentation add-on.
+
+Compare **Purchase Date (WIB)** to the saved payment time and **Recorded At (WIB)** to the original record creation time. Offline documentation entries and imported orchestra purchases generally record only when staff added them. Their purchase date stays blank where the original payment time is unavailable. Check the walkthrough with a filter that spans multiple pages and representative paid, unpaid and documentation rows. [Manual checks](DOCUMENTATION_CUSTOMERS_WALKTHROUGH.md#verify-customer-exports).
+
+Both Excel files include a numeric **Ticket Quantity** and a **Tickets** column with the tier breakdown. A booking for two Presto and one Allegro shows a quantity of 3. A documentation-only purchase shows 0.
+
+## 2026-11-15 — View orchestra-only customers
+
+In **Public Customers**, select **Orchestra Only** from **All Booking Types**. The list shows direct orchestra bookings, including Excel imports. Performance bookings with orchestra benefits and documentation-only purchases are excluded. Select **Paid** to narrow the view to completed purchases. Search applies across all matching pages. Changing the booking type returns to page one. Refresh keeps the selection, and switching events restores **All Booking Types**. [Manual acceptance](PUBLIC_CUSTOMERS_SEAT_ASSIGNMENT_WALKTHROUGH.md#filter-orchestra-only-bookings).
+
+## 2026-11-14 — Redeemed ticket filters and booking totals
+
+Select **Redeemed performance tickets** or **Redeemed orchestra tickets** to see paid bookings with every ticket in that channel handed over. Partial handovers still appear in the corresponding unredeemed view. The table header shows the total matching booking count across all pages. Attendance records have their own count when visible. [Manual acceptance](TICKET_REDEMPTION.md#verify-the-redeemed-filters-and-booking-total).
+
+## 2026-11-14 — Filter Ticket Redemption by purchased session date
+
+Select **Purchased session date** in **Ticket Redemption** to list bookings for every session on that date. Combine it with search or an unredeemed-ticket filter. Clearing the date restores the usual date range. Attendance-only rows are hidden while a purchased date is selected. [Manual acceptance](TICKET_REDEMPTION.md#verify-the-purchased-session-date-filter).
+
+## 2026-11-14 — Send a bulk announcement to paid ticket buyers
+
+Open **Public Customers → Bulk Announcement** for the selected event. APCS2026 opens with the 15 November Orchestra & Awarding schedule update. Review the APCS-branded message and unique buyer count. Choose **Send Dummy to renaldolousi555@gmail.com** and check the inbox before selecting **Queue Email to … Buyers**. Editing the subject or body requires a successful dummy for the revised email. The audience includes all paid ticket bookings for the event, including bookings hidden by filters or pagination. Documentation-only customers and unpaid bookings are excluded. Paid bookings with unusable email addresses are reported and skipped.
+
+You can leave the page as soon as the message is queued. Reopen the dialog to see progress and mail server results. Uncertain deliveries require provider review before any manual resend. [Manual checks](PUBLIC_CUSTOMERS_BULK_ANNOUNCEMENT_WALKTHROUGH.md).
+
+## 2026-11-14 — Find a blocked seat by its note
+
+Open **Seat Occupancy → View Layout** for the session and type words from a block note into the same search field used for buyer and registrant names. For example, `camera crew` finds notes containing both words. The matching chairs have gold outlines, and the result table shows each seat number, status and block note. Clearing the field restores the full map. [Manual checks](SEAT_OCCUPANCY_LAYOUT_WALKTHROUGH.md#search-block-notes).
+
+**Local hold release:** In the pending booking’s **Cancel Hold** dialog, select **Leave the Paper.id invoice untouched** and confirm. APCS releases the reserved inventory without calling Paper.id. The invoice may still accept payment. The **Expired** row offers **Delete** after cleanup, subject to the payment review guard.
+## 2026-11-14 — Cancel a pending hold and delete the booking
+
+In **Public Customers → Actions**, select **Cancel Hold** for a pending Paper.id booking with a saved invoice. Add an optional note and choose **Cancel and Release Hold**. You can do this before the 30-minute hold ends. APCS releases reserved ticket capacity and any locked chairs after Paper.id confirms cancellation and the inventory checks pass.
+
+The booking moves to **Expired**. If you were filtering by **Pending**, the page switches to **Expired** so you can select **Delete** for the canceled row. Bookings with payment receipts awaiting reconciliation remain available for payment review. Pending checkouts still awaiting an invoice must finish invoice creation or enter the failed-checkout reconciliation flow. Manual-payment bookings use **Cancel Unpaid**. [Manual checks](PUBLIC_CUSTOMERS_SEAT_ASSIGNMENT_WALKTHROUGH.md#cancel-a-pending-hold-and-delete-the-booking).
+
+## 2026-11-14 — Continue performer attendance searches automatically
+
+In **Add performer attendance**, enter a name or registration ID and select **Find performers**. The search skips empty roster pages automatically. Use **Search more performers** if more matches may follow. [Manual acceptance](TICKET_REDEMPTION.md#mark-performer-attendance).
+
+## 2026-11-14 — Filter bookings with tickets remaining
+
+In **Ticket Redemption**, select **Unredeemed performance tickets** or **Unredeemed orchestra tickets** to see paid bookings with at least one ticket remaining in that channel. Partial handovers still appear. Search by buyer, performer or Booking ID and use **Search / load more** to continue through the selected event. Select **All bookings and attendance** to see attendance rows again. [Manual acceptance](TICKET_REDEMPTION.md#verify-the-unredeemed-ticket-filters).
+
+## 2026-11-14 — View the registrant award at redemption
+
+Open a booking in **Ticket Redemption** to see **Registrant award** below the performance name when the linked registration has a saved award. Select **Refresh booking and claims** to load a newly saved result. [Manual acceptance](TICKET_REDEMPTION.md#verify-the-registrant-award).
+
+## 2026-11-14 — View the registrant note at redemption
+
+In **Ticket Redemption**, open a booking to see its **Booking admin note** from **Public Customers** above the redemption cards. A linked registration's saved Admin Note from **Registrant Dashboard** appears there as **Registrant note**. Choose **Refresh booking and claims** after editing either source. Staff can add a **Redemption note** when recording each handover. [Manual acceptance](TICKET_REDEMPTION.md#verify-the-registrant-note).
+
+## 2026-11-13 — Tier seat grids in bulk images
+
+Select an event in **Seat Occupancy**, choose **Download All Session Images**, and extract the ZIP. In each PNG, look below the venue map and its legend for the color-coded tier grids. The grids show the stage, row letters and numbered chairs in the same order as View Layout. Buyer names appear below booked, reserved and checkout-held chairs. Purple chairs show block notes. Captions wrap to keep long names and notes visible. Missing details show **Buyer not recorded** or **Blocked (no note recorded)**.
+
+Check the header for sale availability and use the lower grid to find specific chairs. A chair can be physically available when its tier has no tickets left. The grid includes names from the current linked bookings and is intended for staff. Use **View Layout → Download image** for a PNG containing the venue map alone. [Manual checks](SEAT_OCCUPANCY_LAYOUT_WALKTHROUGH.md#buyer-names-and-block-notes-in-bulk-images).
+
+## 2026-11-13 — Find and release failed checkout holds
+
+In **Public Customers**, select **Failed** under payment status and **All Seat Assignments**. Search by booking ID if needed. **Release Hold** appears on failed Paper.id bookings awaiting cancellation, including checkouts that held ticket capacity without locking a chair. Select the applicable reason and add an optional note. With no saved invoice ID, check Paper.id for a paid or active invoice before confirming. With a saved invoice ID, APCS checks that cancellation succeeded before freeing capacity.
+
+After a successful release, Public Customers refreshes and the booking remains Failed with release details in **Order Details**. **Delete** becomes available once reconciliation is complete. Refresh **Seat Occupancy → View Layout** to check the new availability for the same session. [Manual checks](PUBLIC_CUSTOMERS_SEAT_ASSIGNMENT_WALKTHROUGH.md#release-a-failed-checkout-hold).
+
+## 2026-11-09 — Full-screen Seat Occupancy layout
+
+**Seat Occupancy → View Layout** now fills the viewport. The session header/close control stay above a scrollable body containing availability, the paid assignment list, search and tier maps. Wide maps retain their horizontal scroll, and the previous 70vh inner height cap is removed. The separate block/unblock and release confirmation dialogs retain their existing sizes and save/close guards.
+
+This is a scoped frontend presentation change: session data, queries, seat/capacity/payment logic and image exports keep their existing paths. Browser appearance remains owner acceptance. See [manual checks](SEAT_OCCUPANCY_LAYOUT_WALKTHROUGH.md#full-screen-layout-modal).
+
+
+## 2026-11-09 — Upgrade or change staff-assigned seats and confirm outside payment
+
+In **Public Customers**, **Edit Seats** and **Upgrade Seat** appear side by side for paid numbered competition bookings with movable staff-assigned chairs. Edit Seats preselects every current chair, keeps buyer-selected chairs locked and uses the existing same-tier reassignment save. It does not require upgrade price options or create a balance. Upgrade Seat opens **Seats to upgrade** with all eligible staff chairs selected by default; select a subset if needed, then pick the same number of available replacements in the existing performance session. **Select All Eligible Seats** restores the full source selection. In a purchase of two tickets with one seat-selection add-on, the buyer-selected chair stays protected and the chair assigned by staff remains changeable. If the second chair has not yet been assigned, first use **Assign Missing Seats**. Historical mixed bookings without sufficient staff-assignment history require reconciliation; the system does not guess which chair the buyer chose.
+
+A same-tier replacement costs zero. A higher-tier move uses the destination tier’s **current price at this venue minus the source ticket’s saved unit price (including any prior upgrades)**. The dialog previews this extra amount and the backend verifies it on save. Lower-tier moves and a higher-tier price below the original unit price are rejected. Several chairs, including all five in a five-ticket booking, can upgrade in one save. Sources and replacements pair in selection order; review the per-chair list and combined amount. Changing the source selection clears draft replacements. The whole batch succeeds together or leaves all original chairs intact. Additional upgrades accumulate into the booking’s outstanding balance, so staff can collect and confirm the combined amount.
+
+Saving immediately books the replacement and releases the original chair atomically. It also moves one purchased ticket and its capacity reservation between tiers for a tier upgrade. Destination availability includes tickets awaiting assignment and operational blocks: an empty chair alone does not guarantee spare tier capacity. Venue/session and total ticket count stay the same. Existing redemption counts cannot exceed the new quantities; staff must correct conflicting handovers first. Orchestra ticket/performer allowances and existing Masterclass benefits are preserved.
+
+A warning icon next to the customer’s seats identifies an outstanding upgrade payment. Expand the row to see **Upgrade payment due** and **Resolve Payment**. After independently checking receipt outside APCS, confirm the exact displayed balance. Confirmation clears the warning and records the admin identity/time against all pending upgrades. A stale confirmation rejects and requires refresh; it cannot resolve a later amount accidentally. The original booking remains paid and its original invoice/total/provider payment stay historical. APCS does not create or verify a new provider payment for upgrades. Current ticket tiers and seats take effect when saved, including while the extra balance is pending; the warning is an administrative collection tracker.
+
+The **Seat change history** shows original/replacement chairs, tiers, extra amounts, changer, and outside-payment confirmation. This is a fully internal flow: save/resolve send no email, contact no payment provider and create no invoice. No resend step is required. The existing general Resend Email action remains independent of this workflow; previously sent emails retain their earlier details. Review the upgrade ledger in Public Customers.
+
+Release frontend/backend together and restart the backend normally. No production data was changed during implementation. See [manual acceptance](PUBLIC_CUSTOMERS_SEAT_ASSIGNMENT_WALKTHROUGH.md#upgrade-seat-and-resolve-outside-payment).
+
+
+## 2026-11-09 — Simple Taken and Available image totals
+
+Single-session **Download image** and **Download All Session Images** now show only **Taken** and **Available** counts per tier in the map header, for example **Presto: Taken 42 · Available 6**. The owner explicitly chose **all unavailable capacity**, including holds and blocked seats: `taken = total - available`, where `total` is the existing current venue-layout ceiling and `available` is the existing verified sale-capacity result. Thus Taken includes paid demand, retained pending/unresolved/expired capacity and operational blocks wherever they reduce sale availability. In an over-capacity session, Taken is capped at the tier's physical total because available is already clamped to zero. No status breakdown or payment explanation appears in the image summary.
+
+The amber reservation sidebar, unnumbered symbols and amber legend key are removed. Venue, session, snapshot time, numbered map, original three-colour legend and existing bulk buyer/block-note details remain. The summary is not a paid-customer count or a count of grey chair shapes; the **People needing seat assignment** list remains the separate paid-only work list. Both export paths use the shared renderer and the same existing capacity snapshot without additional reads. Total/available counts must be nonnegative whole numbers with available no greater than total, otherwise export stops with refresh guidance.
+
+This frontend presentation change makes no booking/payment/seat/capacity write, release, endpoint, schema, rules/index or backend change. Re-download PNGs/ZIPs after the frontend update. [Manual acceptance](SEAT_OCCUPANCY_LAYOUT_WALKTHROUGH.md#simple-taken-and-available-summary).
+
+## 2026-11-08 — Find people needing seats inside a session layout
+
+**Count reconciliation (8 November, 22:50 WIB):** the live paid work list had **0** outstanding seats across 189 paid bookings/343 assigned tickets, while the image calculated **30** amber slots. The image subtracts occupied chairs from all held capacity, including failed/pending/unresolved reservations; it does not count only paid assignment work. The difference comprised 24 failed-checkout held tickets, one unassigned pending ticket and five retained counter slots consistent with unresolved expired bookings. Do not equate the image's reserved-capacity count (then labeled **Seats awaiting assignment**) with the paid list. This is a dated read-only snapshot, not a capacity-release instruction. [Detailed session breakdown and evidence](audits/SEAT_ASSIGNMENT_COUNT_RECONCILIATION_2026-11-08.md).
+
+
+Open **Seat Occupancy → View Layout** for a competition session. Below **Actual ticket availability**, **People needing seat assignment** lists paid bookings with seats still outstanding. Rows show buyer, saved registrant name (or a dash), Booking ID, purchased competition tiers/quantities, assigned seats and **Still needed**. The heading totals paid bookings and missing seats, with five bookings per page. Buyer names fall back to the legacy saved name or **Buyer not recorded**.
+
+Both fully unassigned and partially assigned bookings appear. The remaining count is purchased non-Masterclass tickets minus saved assigned-seat IDs, clamped at zero. Fully assigned, unpaid, canceled/expired/failed/archived, documentation-only, Masterclass-only and free-seating orchestra bookings do not appear. Performance assignment alone does not establish a paid ticket. Pending payments may still consume **Actual ticket availability**, so the two totals need not match. This list reflects saved assignments and does not audit physical chair ownership.
+
+Find the row's Booking ID in **Public Customers**, expand it and choose **Assign Missing Seats** using the existing paid-booking workflow. Return here and choose **Refresh layout & availability** to reload both the map and list. **No paid bookings need seat assignment in this session** means a successful read found no qualifying bookings. **The seat assignment list could not be verified** means refresh/retry is needed; it does not mean everyone has seats. Closing/reopening or switching sessions/events discards the previous list. All counts are snapshots.
+
+Frontend release only; this display writes nothing, sends no email and requires no new backend route, collection, index or migration. [Manual checks](SEAT_OCCUPANCY_LAYOUT_WALKTHROUGH.md#people-needing-seat-assignment).
+
+## 2026-11-08 — Orchestra redemption without an in-system session assignment
+
+For paid version-2 winner/public competition bookings, **Ticket Redemption** now permits the linked orchestra tickets and shared performer places before staff save an orchestra session. The session can be arranged outside APCS. A valid covering assignment is still displayed when present; otherwise the panel and review show **Session not recorded (optional)**. Staff do not need to visit Orchestra Assignments first. A planning suggestion alone still does not create a confirmed session or admission.
+
+The booking's saved `orchestraAttendanceTickets` determines its ticket balance. Performer places come from the maximum valid `performerCount` among paid version-2 winner bookings in the same event/registration, shared once across all purchases. Public-only groups and unpaid winners grant no performer places. Payment, partial quantities, revision conflicts, durable same-request retries, corrections and over-redemption checks remain enforced. Direct orchestra purchases/imports keep their purchased-session/category checks; historical complimentary tickets keep their original rules.
+
+A first assignment after a sessionless handover preserves every balance and original null-session history. Retrying the original claim remains idempotent after that assignment. Existing assigned-session moves still require undoing active orchestra/performer claims; assignment removal or corruption cannot silently erase a previously recorded session. Redemption writes only its existing state/history/replay documents and does not allocate attendance capacity, change payments/seats, or send assignment emails. Staff may continue using Orchestra Assignments for the timetable, counts and notifications when needed.
+
+Release frontend/backend together and restart the backend normally. No migration, new collection, rule or index is required. See [manual acceptance and verification](TICKET_REDEMPTION.md#optional-orchestra-session--8-november-2026).
+
+
+## 2026-11-07 — Change seats previously assigned by staff
+
+**Historical behavior; superseded by the 9 November staff seat upgrade flow above.** Its booking-wide add-on exclusion is superseded; Edit Seats remains available beside Upgrade Seat with per-chair protection.
+
+In **Public Customers**, expand a paid competition booking and choose **Edit Seats** under **Seats & Assignments**. This button is only for bookings without a seat-selection add-on. It is hidden for buyers who purchased any quantity of current or legacy seat selection, even if staff filled their remaining seats. Unpaid, orchestra/free-seating, Masterclass-only, documentation-only and not-yet-assigned bookings cannot use it.
+
+1. Review the current seats, venue reference map and purchased tiers. The current chairs start selected; the session is taken from the booking.
+2. Deselect a chair, then choose an available replacement in the **same tier**. Repeat for the chairs you want to change. Keep the same assigned quantity in every tier; another customer's booked/held/blocked chair cannot be taken.
+3. Click **Save Seat Changes**. Nothing is released until the server validates and saves the whole change. Unchanged selections keep Save disabled. Cancel discards the draft. While saving, the selection, dialog dismissal and event selector are locked.
+4. Review the refreshed booking and use **Resend Email** when ready to send the updated seat details. Saving itself sends no email, and earlier emails remain unchanged.
+
+For a partially assigned purchase, Edit Seats changes its existing chairs only. Use **Assign Missing Seats** separately to fill the outstanding quantity; the missing-seat badge/filter continues to reflect that remainder. A booking with no assigned chairs only has Assign Missing Seats. Unrelated merchandise does not count as a seat-selection add-on.
+
+If seats changed since opening, became unavailable, or the save result is uncertain, close the dialog and **Refresh** before retrying. The server will preserve the original selection when validation fails. This action changes neither the performance session nor purchased ticket quantities, tiers, payment, capacity or redemption history. It is not a transfer between customers or sessions. Release frontend/backend together and restart the backend before use. [Manual acceptance checks](PUBLIC_CUSTOMERS_SEAT_ASSIGNMENT_WALKTHROUGH.md#edit-staff-assigned-seats).
+
+## 2026-11-05 — Record discounted orchestra purchases paid outside APCS
+
+Use **Public Customers → select event → Import Orchestra Excel** for already-fully-paid orchestra-only customers. Download the template, replace its example, and retain the eight headers: `Nama`, `No Whatsapp`, `Email`, `Jumlah Ticket`, `Sesi`, `Category`, `Notes`, `Total Paid`. Total Paid is the actual total payment for the entire row in whole IDR, without separators; it becomes the saved and emailed amount. Keep WhatsApp numbers as Text to preserve their leading zero. Use one category/session per row, Presto or Allegro, spreadsheet session 1 or 2, and at most 100 rows/2 MB in the first worksheet. Notes may be blank.
+
+Preview all rows, explicitly map each spreadsheet session number to the correct configured orchestra venue/date/time, verify the event and paid quantities, then confirm payment has already been received and import. Both spreadsheet session numbers must map to different orchestra sessions. Invalid rows block the batch; unavailable/changed session configuration or a conflicting prior import prevents any writes. Saved rows appear as **Imported orchestra**, **PAID**, with the actual amount and internal Note. They are free seating within the purchased category, with no numbered-chair assignment, extra performer/complimentary entitlement or Orchestra Assignments step. Orchestra counts use the existing staff-managed policy; staff still assess physical venue suitability.
+
+Import sends no payment request or email. Review the saved bookings and choose their existing **Resend** confirmation action when ready. Customers can present that email or Booking ID for the existing **Ticket Redemption** workflow on D-day; redemption records the purchased orchestra category quantities and retains its existing over-redemption protection.
+
+Repeat uploads skip matching previously imported identities without creating tickets again. A duplicate within one file rejects the batch; changed total/notes for an imported identity conflicts rather than overwrites. After an uncertain response, retry the same input or refresh and inspect the list before changing anything. Session/category/contact/quantity changes can create a different booking; this guard does not match arbitrary online orders or decide whether two similar purchases are legitimate. Deploy frontend/backend together and restart the backend normally before use. No production imports or sends occurred during implementation. [Detailed format, limitations and walkthrough](ORCHESTRA_CUSTOMER_IMPORT.md).
+
+## 2026-10-26 — View the venue image while assigning seats
+
+In **Public Customers**, open a paid booking's **Assign Missing Seats** dialog. The uploaded **Venue Map** now appears above the seat picker, showing the same venue illustration used on the public booking page. Use it to orient the team, then select the actual chairs in the picker below. The illustration does not show current booking status; the picker's status colours and existing tier labels still govern selection. A venue without an image continues directly to the picker.
+
+The booking already determines the venue, so no additional selection step is required. Existing quantities, paid-only controls, saving and confirmation-email actions are unchanged. This addition needs only the frontend update. [Manual checks](PUBLIC_CUSTOMERS_SEAT_ASSIGNMENT_WALKTHROUGH.md#venue-reference-image-above-the-picker).
+
+## 2026-10-26 — Amber tickets awaiting seat assignment in images
+
+**Superseded on 9 November 2026:** the amber panels and symbols have been removed. Current images use the simple **Taken / Available** tier summary described above. The former all-held-minus-occupied-chair calculation no longer appears in exported images; current Taken is total capacity minus verified available capacity. Historical reconciliation findings remain in the dated audit. [Current owner checks](SEAT_OCCUPANCY_LAYOUT_WALKTHROUGH.md#simple-taken-and-available-summary).
+
+## 2026-10-26 — Download all session images together
+
+In **Seat Occupancy**, click **Download All Session Images** above the overview table. It prepares one PNG per generated competition session in the selected event and downloads one `<eventId>_session-seat-maps.zip`. Sessions on other table pages are included; sessions without generated seats are skipped. Each file has a unique numbered prefix, venue, date and stored session time. The image header uses the customer display time where configured.
+
+The batch loads current seats and ticket availability for each session, then applies the same colours/greying rules as **Download image**. Venue maps must follow the existing SVG contract. Tickets without assigned chairs still reduce capacity. Each image's WIB timestamp indicates when its data was loaded; the whole ZIP is not an atomic snapshot of all sessions.
+
+Progress appears below the toolbar. **Cancel download**, switching events or leaving the page discards the batch. If a session fails, its identity appears in the error and no partial ZIP is saved; fix its map/data/access problem and retry. The button is disabled while the overview is loading, while a block is being saved, or when no generated layouts exist. This sends no emails and changes no booking/inventory data. Frontend update only for this addition; the existing single-image backend endpoint must already be available. [Manual checks](SEAT_OCCUPANCY_LAYOUT_WALKTHROUGH.md#download-all-session-images).
+
 ## 2026-10-26 — Download a seat map image for a session
 
 Open **Seat Occupancy → View Layout** for a competition session and select **Download image**. You get a PNG of the venue map with the venue, date, time, tickets left per category and the time the layout was loaded. Grey seats are not available: booked, held in checkout, reserved, blocked, or in a category with zero tickets left. Gold (Presto) and blue (Allegro) seats can still be sold. Select **Refresh layout & availability** first when you need the latest state; the image shows the layout as loaded.
@@ -236,7 +398,7 @@ Restart/release the backend normally to apply the formatting to future generated
 
 ## 2026-10-14 — Block seats for photography or equipment
 
-Open **Seat Occupancy → View Layout** for the competition session. Click an available chair, check the seat/session, enter a reason and choose **Block seat**. It becomes purple, shows **Blocked**, and appears in the overview's Blocked count. Hover for the saved reason. Click the blocked chair and choose **Unblock seat** to make it available for sale again. Each block applies only to that venue/date/time; other sessions retain their inventory.
+Open **Seat Occupancy → View Layout** for the competition session. Click an available chair, check the seat/session, enter a reason and choose **Block seat**. The chair turns purple and the saved note appears directly under its seat number. Long notes wrap in the layout, and missing notes show **Blocked (no note recorded)**. The chair appears in the overview's Blocked count. Click a purple chair to open its current note. Edit the reason (up to 500 characters) and choose **Save note**. The updated note appears below the seat, which remains blocked and still counts against capacity. To return the chair to sale, choose **Unblock seat** and confirm. Each block applies only to that venue/date/time; other sessions retain their inventory.
 
 Blocked chairs cannot be selected by buyers or assigned in Public Customers. Booked/reserved seats cannot be blocked; checkout-locked chairs still open the existing booking cancellation review. Blocks also reduce the tier's total tickets for sale when buyers skip seat selection. If all chairs are already needed for paid or held tickets, the backend refuses a block even when the chair looks available while awaiting assignment. Manual-payment and unresolved checkout holds stay protected. Blocking/unblocking records staff identity/time and a reason, without payment, booking, email or orchestra changes.
 
@@ -332,13 +494,15 @@ One deliberate admin behavior change remains: a group with active orchestra/perf
 Open **Ticketing System → Ticket Redemption**, choose the event and use **Exact Booking ID → Find booking**. Alternatively, search the saved buyer name, email, phone, performance name or ID and open the booking. Use **Search / load more** when the page says more bookings remain; searches examine bounded event-scoped pages. Booking data is loaded only on explicit staff actions.
 
 1. Check the buyer, **confirmed payment** and displayed venue/date/session. Unpaid bookings are visible for review but cannot be redeemed. Reconcile payment in Public Customers if necessary.
-2. Choose the appropriate allowance: **Performance tickets**, **Orchestra tickets**, or **Shared performer places**. Performance and orchestra counts are independent. Direct orchestra buyers retain their purchased categories; performance-linked orchestra benefits use their saved assignment and a separate Orchestra tickets count. Orchestra uses free seating, with no numbered-seat selection. An uncovered orchestra benefit says **Awaiting orchestra assignment**: save it through Orchestra Assignments first.
-3. Enter only the quantities you are handing over now. For five tickets with two people claiming, record two; three remain for later. Click **Review redemption**, verify buyer/session/categories and click **Record redemption**. Hand over only after recording succeeds. The page then refreshes the claimed/total counts and history.
+2. Choose the appropriate allowance. The booking dialog shows **Performance tickets**, **Shared performer places**, then **Orchestra tickets** when all three apply. Performance and orchestra counts are independent. Direct orchestra buyers retain their purchased categories; performance-linked orchestra benefits use a separate Orchestra tickets count with optional saved assignment information. Orchestra uses free seating, with no numbered-seat selection. Without a covering assignment, it says **Session not recorded (optional)** and paid handover can proceed.
+3. Enter only the quantities you are handing over now. Click **Review redemption** and verify the buyer, session and categories. In **Redemption note**, optionally record who collected the tickets or who is expected later, up to 500 characters. Click **Record redemption** and hand over the tickets after recording succeeds. For a three-ticket booking with two tickets collected, the note appears beside the two-ticket claim and one ticket remains available for a later claim with its own note. [Manual walkthrough](TICKET_REDEMPTION.md#verify-partial-handovers-with-notes).
 4. Claim performer places in their shared block, separately from the buyer's purchased tickets. The same group's other bookings show the same remaining performer allowance. A three-person ensemble gets three performer places across all purchases, rather than three for every booking. Public-only groups receive no performer bonus.
 5. If the result is uncertain, use **Retry saved claim**, including after refreshing in the same tab. Do not create a fresh claim or issue another set of tickets while that operation is unresolved. A second staff member with stale counts must refresh and review before retrying; the server prevents over-redemption.
 6. Correct a mistake with **Undo claim** and a reason. It restores only that claim once; history retains the original, the correction, the recording staff and Jakarta time. Retrying an old claim after it has been undone rejects and asks staff to review the correction. Undo active orchestra/performer claims before moving a group to another orchestra session. Adding purchases to the same assignment does not reset redemption.
 
 The page shows each allowance's latest 20 actions; complete audit and replay records remain stored. Historical paid tickets use their existing quantities/session; this feature does not migrate old bookings or redeem Masterclass passes. Claims record physical ticket handover, independently of seat assignment, RSVP attendance, payment processing, confirmation emails and individual hall entry. Staff handle missing numbered performance seats through the existing assignment workflow.
+
+Use **Add performer attendance** to find an individual on the selected event's roster whose registration has no linked paid booking. Click **Mark present** to add a **Present** row to the same list. Attendance records capture the student, time and staff member and carry zero ticket entitlement. [Manual walkthrough](TICKET_REDEMPTION.md#mark-performer-attendance).
 
 **Release requirement:** deploy the changed Firestore rules protecting `ticketRedemptions`, release frontend/backend together and restart the backend normally. No customer records, live payments, emails or production settings were changed during implementation. [Acceptance walkthrough and verification evidence](TICKET_REDEMPTION.md).
 
@@ -605,7 +769,7 @@ Updated for the owner-confirmed business process on **28 September 2026**, inclu
 | Performer Sessions | Create and edit private draft sessions for planning events; maintain legacy event times |
 | Ticket Settings | Set ticket prices and remaining competition add-ons; Masterclass and orchestra seat-selection products are hidden and cannot be newly added |
 | Orchestra Settings | Configure orchestra venue/date/time and an informational performance-linked quota; view session headcounts (staff manage actual capacity) |
-| Orchestra Assignments | Assign paid public/winner performance groups to orchestra sessions and send/retry assignment emails |
+| Orchestra Assignments | Review and export paid Presto/Allegro counts, import or manually assign orchestra sessions, and send/retry assignment emails |
 | Seat Occupancy | Inspect numbered competition seats, block/unblock unused chairs for one session with a reason, search performer/reservation names, and reconcile linked locked competition bookings; historical orchestra seat rows are hidden |
 | Admin Page | Drag performers into draft groups, mark groups as Competition performance or Orchestra attendance, link competition groups to draft sessions, publish, and finalize competition sessions; retain legacy assignment tools |
 
@@ -672,13 +836,27 @@ After verifying payment outside the system, open **Public Customers → Mark Pai
 ## Assign paid winners after payment
 
 1. Open **Orchestra Assignments**. Refresh to load current paid groups. Use **Load more** when more paid-booking pages are available; a page may have no eligible winners.
-2. Review each performance's paid public competition tickets, paid winner tickets, performer count, total attendance and already assigned quantity. The group includes all eligible paid purchases even if bookings span pages. Public-only groups have no performer allowance.
+2. Review each performance's paid public competition tickets, paid winner tickets, Presto and Allegro totals, performer count, total attendance and already assigned quantity. The group includes all eligible paid purchases even if bookings span pages. Public-only groups have no performer allowance.
 3. Select one orchestra session for the whole group. Each option shows the current assigned headcount and the informational quota.
 4. Click **Assign & email**. The server rechecks the paid group and assigns the whole group without truncating it. The quota does not block the assignment, so check physical seating yourself.
 5. Each covered booking buyer receives an English email titled **APCS Orchestra & Awarding Session Confirmation**, with the APCS logo header and copyright footer. It confirms **APCS 2026 Orchestra & Awarding Session** and shows **Booking ID**, **Winning Performer**, **Session Details** (for example 15 November 2026, 15:30–17:30, Titan Theatre), and **Your Complimentary Tickets**. PRESTO and ALLEGRO rows show that booking's corresponding purchased quantities as `N tickets — Free Seating`, including zero for an unpurchased category. The owner confirmed there is no LENTO in this event; other saved categories remain visible for other/historical events. The notification omits internal assignment references and shared group headcounts. Ticketing screens and emails use English-only copy until a proper translation feature is implemented.
 6. If delivery fails, the assignment stays saved. **Retry email** sends only missing deliveries for the current assignment revision. Refresh before retrying a busy send.
 
 A later purchase does not invalidate existing confirmed places. For an ensemble that grows from seven to nine attendees, the table shows nine total and seven assigned. Staff must update the assignment to cover all nine. If the room cannot physically fit the additional attendees, choose another session for the entire group; all covered buyers receive the revised details.
+
+### Review and export paid ticket tiers
+
+1. In **Ticketing System → Orchestra Assignments**, find a performance with paid bookings and check **Attendance** for its Presto and Allegro totals. For example, orders for 2 Presto and for 1 Presto plus 3 Allegro should display **Presto 3 · Allegro 3**. Any shared performer places appear only in the attendance calculation.
+2. Expand the performance using the control at the start of its row. Compare the buyer, booking ID, Presto, Allegro and paid ticket total with the paid orders in **Public Customers**. Two orders from the same buyer appear on two rows. If the event has other ticket tiers, those purchases appear in **Paid tickets**.
+3. Click **Export Excel**. Open `orchestra-assignments-<eventId>.xlsx` and compare **Performance Summary** with the performance row, then filter **Paid Bookings** by **Registrant ID** and compare with the expanded rows. Groups from later pages are included even when **Load more** has yet to be used. For an assigned performance, compare its venue, date, time and informational quota with the confirmed session. An unassigned performance has blank session fields, even when it has a planned session.
+4. Open **Legend** for each data column's type, meaning and analysis notes. Use **Registrant ID** to join the sheets, and aggregate bookings by registrant before totaling performance-level attendance. Use one informational quota per assigned venue, date and time.
+
+### Import orchestra sessions from CSV
+
+1. Select the event and open **Ticketing System → Orchestra Assignments → Import Sessions CSV**. Upload a CSV with `Name` and `session` columns and up to 300 data rows. Use the session's `HH:mm` start time in WIB, such as `15:30` or `19:30`. Each start time must identify exactly one session in Orchestra Settings for the selected event.
+2. Check the matched paid registrant and full venue/date/time in the preview. Text inside parentheses is ignored for matching. Two roster names for the same ensemble at the same time are included in one assignment. Review rows with ambiguous names, conflicting times, missing paid bookings or legacy allocations. Rows with a saved assignment are skipped and show the saved time.
+3. Choose **Save confirmed assignments** to save the ready rows together. Verify the assigned counts and sessions after the table refreshes. The import leaves email delivery pending. Use **Retry email** on individual assignments if you need to send their confirmations later.
+4. To check repeat-upload protection, preview the same CSV again. Previously saved rows should now show **Already assigned**. If a concurrent assignment or schedule change invalidates the save, use **Recheck CSV** before trying again.
 
 Session changes produce a new assignment revision and fresh notifications to all covered bookings. Re-saving an unchanged assignment does not consume quota again. The email-send lease prevents simultaneous retries; after a crash during SMTP delivery, a retry can still duplicate an email if its success was not saved. There is no automatic background retry worker.
 
@@ -697,6 +875,12 @@ After the normal backend restart/release, owner acceptance should compare receiv
 - Legacy complimentary allocations separately, because the historical counter includes holds and does not alone prove paid attendance.
 
 Unassigned performance-group demand is shown in Orchestra Assignments. A session's confirmed attendance excludes those groups until staff assign them. Seat Occupancy lists only numbered competition sessions; use Orchestra Settings and Orchestra Assignments for orchestra headcounts. Historical orchestra seat documents remain stored but are not shown in Seat Occupancy.
+
+### Review session ticket tiers
+
+1. In **Ticketing System → Orchestra Settings**, expand a session with the control at the start of its row.
+2. Check **Presto tickets** and **Allegro tickets**. They combine paid direct orchestra tickets with the same purchased categories from paid bookings covered by a confirmed performance assignment. **Complimentary performer places** uses the saved assignment counts and has its own total. **Other ticket tiers** appears when the session contains paid tickets outside the two current tiers.
+3. Compare the breakdown with **Confirmed attendance**. Pending holds, historical complimentary allocations and paid orders still awaiting assignment are tracked separately. **Refresh** reloads open breakdowns.
 
 ## Competition planning on the Admin Page
 
@@ -725,6 +909,10 @@ Archived APCS2026 test bookings remain in Firestore as callback tombstones and a
 - Group type can be changed only in draft.
 - Seat generation is manual and separate from publication.
 - The readiness check verifies the full seat layout, configured prices and sale-schedule setup; it does not override daily ticket eligibility.
+
+## Prepare a future ticketed event
+
+Open **Ticket Settings → Event drafts** to create and save a private draft. Choose **Competition** for numbered-seat preparation or **General admission** for a single venue with an admission cap and ticket price. Optionally copy from a compatible event. Setup checks show what is still missing. Existing sales and prior bookings continue through the current workflow. [Event draft walkthrough](TICKETING_EVENT_DRAFTS_WALKTHROUGH.md).
 
 ## Confirmation and resend
 
@@ -762,6 +950,3 @@ Follow the [manual walkthrough](TICKETING_FREE_SEATING_WALKTHROUGH_2026-09-19.md
 The two paid staging bookings are linked to the current event, including one real eligible winning performance. Treat them as test records when interpreting attendance or reports. Do not delete a paid booking through an unpaid-inventory release shortcut; reconcile the test records with the normal administrative process.
 
 See [technical flow](SEAT_BOOKING_FLOW.md), [architecture](architecture.md), [progress](progress.md), and [the historical ticketing audit](TICKETING_AUDIT_2026-09-06.md) for the preserved payment/recovery limitations. Never use the test occupancy reset utility against customer bookings.
-## Prepare a future ticketed event
-
-Open **Ticket Settings → Event drafts** to create and save a private draft. Choose **Competition** for numbered-seat preparation or **General admission** for a single venue with an admission cap and ticket price. Optionally copy from a compatible event. Setup checks show what is still missing. Existing sales and prior bookings continue through the current workflow. [Event draft walkthrough](TICKETING_EVENT_DRAFTS_WALKTHROUGH.md).

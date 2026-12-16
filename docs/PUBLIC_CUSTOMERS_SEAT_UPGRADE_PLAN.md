@@ -1,0 +1,9 @@
+# Public Customers seat changes — 9 November 2026
+
+Owner decisions: move only staff-assigned chairs, including the staff-assigned part of a mixed seat-selection booking. Use the current destination venue price minus the original ticket price for upgrades. An administrator confirms additional payment received outside APCS.
+
+Implementation: keep Edit Seats for same-tier reassignment and add Upgrade Seat beside it. Select one or several staff-assigned source chairs (all eligible chairs are selected initially) and the same number of available replacements in the same session. Review the ordered pair preview and combined amount, then atomically save every chair and the aggregate tier/capacity changes. Any failed validation rolls back the entire batch. Same-tier replacements cost zero; lower-tier moves are rejected. Keep buyer-selected chairs protected using recorded staff assignment/change history. Older ambiguous histories require reconciliation instead of guessing.
+
+Keep the original payment/invoice amount and provider state unchanged. Record upgrade history and an outstanding balance separately; show an icon in the customer row and a Resolve Payment confirmation with staff/time history. Accumulate additional upgrades into the outstanding balance; resolve the reviewed total together. Preserve orchestra/Masterclass allowances, total ticket count and existing redemption counts; reject a tier reduction that would invalidate redeemed tickets. The flow is fully internal: no email, resend step, Paper.id request or new invoice.
+
+Verify transaction behavior and protected API boundaries with offline fixtures, check frontend behavior through source-based tests and lint, and update both ticketing guides, architecture, progress and the manual walkthrough. Do not open a browser, build, commit or deploy.

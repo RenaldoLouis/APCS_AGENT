@@ -6,8 +6,9 @@ Implemented 14 October 2026. Blocks apply to the selected numbered competition s
 
 1. Open **Seat Occupancy → View Layout** for the required venue, date and time. Seats must already have been generated.
 2. Click an available chair. Confirm the seat and session, enter **Reason for blocking** (up to 500 characters), and click **Block seat**.
-3. The chair becomes purple with a **Blocked** caption. Its tooltip shows the saved reason. The overview's **Blocked** total updates; it is excluded from Available and Booked counts.
-4. Click that purple chair to review its reason and choose **Unblock seat**. It becomes available again for that session.
+3. The chair becomes purple and shows the full saved reason directly below its seat number, without hovering. The overview's **Blocked** total updates; it is excluded from Available and Booked counts. See [visible block notes](SEAT_OCCUPANCY_LAYOUT_WALKTHROUGH.md#visible-block-notes) for layout checks.
+4. Click the purple chair. Update the prefilled reason and select **Save note**. Confirm that the updated caption appears, the seat stays purple and the blocked count stays the same. Close and reopen the layout to confirm the note persists.
+5. To make the chair available again, click it, choose **Unblock seat** and confirm.
 
 Booked/reserved chairs are disabled. Clicking a checkout-locked chair still opens the existing whole-booking cancellation review. Blocking cannot cancel or replace customer inventory. There is no venue-wide block or numbered orchestra-seat operation.
 
@@ -23,7 +24,7 @@ Use an isolated test event and deliberately isolated payment/email configuration
 - Check purchases without selected seats stop at layout capacity minus blocked chairs, including pending/manual holds and paid tickets awaiting assignment. A full tier must reject a new block without affecting customers.
 - Unblock the chair; confirm it can be selected and the tier regains one place.
 - Confirm booked/reserved chairs remain disabled and locked chairs retain booking review/cancellation. Regenerate the same layout in the test event and confirm blocked chairs remain blocked.
-- With two staff views, change the same block in one. An old action in the other must be rejected and refresh the layout. After an uncertain response, review the refreshed status before another action.
+- With two staff views, save a note edit in one. An old action in the other must be rejected and refresh the layout. After an uncertain response, review the refreshed status before another action.
 - Try signed-out/non-whitelisted API requests; expect rejection. Verify public seat-list responses contain availability but no staff block notes/audit identities.
 
 ## Release and evidence

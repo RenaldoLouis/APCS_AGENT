@@ -22,3 +22,11 @@ Public Customers centralizes existing ticket bookings and staff records of docum
 This feature changes frontend source only and adds one collection on first use. Existing checked-in whitelist rules and the saved production-rule snapshot cover it without permission expansion; deployed rules were not inspected or changed during implementation. Release the frontend normally and verify hosted persistence. No schema migration, composite-index definition or backend endpoint/restart is needed for this feature.
 
 Automated checks substitute Firestore/auth and inspect actual React handlers/renderers without a browser. They establish source behavior and write isolation, not deployed authorization, live contention, UI appearance or payment receipt. No production record, transfer, provider request, email or documentation delivery is created during verification. See [progress](progress.md) for the completed check counts and [architecture](architecture.md#24a-documentationcustomers-collection) for the collection schema.
+
+## Verify customer exports
+
+1. Open **Public Customers**, select an event with paid tickets and documentation purchases, then choose **Export Customers**. If the load reports an error, use **Refresh** before exporting.
+2. Download the PDF with **All Payment Statuses** selected. Compare the customer names, statuses, notes and dates with the table, including rows on subsequent pages. Repeat with a search or filter that narrows the list.
+3. Download both Excel files. Check that a paid ticket without documentation is in the ticket file, and documentation-only purchases and any paid ticket with a saved documentation add-on are in the documentation file. Pending or failed bookings should be absent from these files.
+4. Check a booking with a multiline note, a payment time and an assigned seat. Compare the note and seat, and confirm the payment time is shown in WIB. For an offline documentation record or imported orchestra booking, check that its entry time appears in **Recorded At** and that **Purchase Date** stays blank if the actual payment time was never saved.
+5. In both workbooks, compare **Ticket Quantity** with the sum of the quantities in **Tickets**. Check a mixed-tier booking and a documentation-only row with a quantity of 0.

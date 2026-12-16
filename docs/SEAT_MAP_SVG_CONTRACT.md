@@ -48,6 +48,7 @@ Replacing the image in **Venue Settings** is safe after seats are generated and 
 
 ## What the download does
 
+- Shows each tier's **Taken** and **Available** counts in the header. Taken is total capacity minus verified sale availability, including holds and blocked slots. There is no status breakdown, amber sidebar, unnumbered reservation symbol or amber legend key. Venue/session/snapshot metadata, the numbered map and the original three-item legend remain. Both single and bulk PNGs use the shared renderer without extra SVG IDs.
 - Reads the SVG through the admin-only `GET /api/v1/apcs/venue-settings/:eventId/:venueId/seat-map`. The endpoint accepts the configured S3 venue URLs and older Firebase Storage URLs, so exports work without a bucket CORS rule.
 - Greys a seat when its status is `booked`, `reserved`, `locked` or `blocked`, or when its tier has no tickets left in **Actual ticket availability**. Tickets bought without a seat number use tier capacity, so free-looking chairs of a sold-out tier are not available.
 - Adds the venue, date, display time (WIB), tickets left per tier, snapshot time and a legend, then saves a PNG at twice the SVG size, for example `Behring-Theatre_2026-11-14_11-05-13-20_seats.png`.

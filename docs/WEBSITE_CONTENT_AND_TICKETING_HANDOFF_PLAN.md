@@ -46,6 +46,16 @@ Keep the existing single sales entry point and enforce one selling event on the 
 
 Expose the event-specific text in existing ticket pages and email templates, including availability messages, event details, instructions, terms and help links. Show prices, seat counts, booking status and admission from validated transaction data. Preserve existing Paper.id invoice verification, manual payment verification, idempotency, seat ownership and audit history.
 
+## Jury administration for the client
+
+| Target delivery date | Existing admin area | Client acceptance |
+| --- | --- | --- |
+| 19 Feb 2027 | Scoring Management → Jury Management | Create a test jury account for APCS2027, assign its competition category and confirm the account can sign in. Show the client how to correct the event or category assignment. |
+| 19 Feb 2027 | Scoring Management → Jury Deadlines | Add or change a deadline for the test category, save it, and confirm how the deadline affects scoring access. |
+| 19 Feb 2027 | Scoring Management → Scoring Recap | Have the jury account save a test assessment, then use the client admin account to find that jury member's score and comments under the selected event and category. Check that historical event results remain available. |
+
+Use the current jury screens and scoring workflow. Jury Deadlines currently stores one global deadline per category. Explain that behavior in the walkthrough and confirm the deadline works for APCS2027 in the rehearsal. Verify event and category assignments in Scoring Recap with a test jury account from each of two events.
+
 ## Timeline and acceptance
 
 The schedule targets **feature completion by 12 February 2027**, rehearsal and fixes by **19 February**, and client sign-off by **Friday, 26 February**. This leaves the final working week for handoff and corrections before the contract ends on **28 February**. The schedule assumes one developer, existing infrastructure, December access to the content and current configuration, and timely owner review. Use December to confirm the deployed inventory, assets, account access, Gala requirements and expected launch volume. Treat Gala 2026 as a setup example until the owner confirms the rehearsal event. If the schedule tightens, keep the bilingual page editors, both ticketing presets and booking safeguards on the handoff checklist. Defer enhancements such as asset-library search, scheduled publishing and dashboard polish.
@@ -55,7 +65,8 @@ The handoff passes when a client admin can use their own account to do the follo
 1. Update the About page in both languages, replace a homepage image, add a gallery album, publish the changes and restore a previous revision.
 2. Create an APCS2027 competition draft and a Gala general-admission draft, validate their configurations and open one for sales. Close it, switch to the other and retrieve a booking from the previous event.
 3. Complete a test purchase and staff redemption for each template, verify payment and confirmation, and export the right event's bookings. Verify a delayed payment stays linked to the original event.
-4. Use the handoff guide for content publishing, media, event setup, changeover, payment reconciliation, reports and recovery. Confirm ownership or delegated access for the repository, hosting and domain, Firebase, media storage, payment provider and email accounts. Assign someone to maintain backups, billing and access.
+4. Create a jury account, set a category deadline and review the submitted jury score using the client's own login.
+5. Use the handoff guide for content publishing, media, event setup, changeover, payment reconciliation, jury administration, reports and recovery. Confirm ownership or delegated access for the repository, hosting and domain, Firebase, media storage, payment provider and email accounts. Assign someone to maintain backups, billing and access.
 
 Deliver the page field inventory, admin walkthrough, event launch checklist, and support and recovery guide. Rehearse content rollback and how to pause sales while leaving existing bookings serviceable. During implementation, update the project ticketing guides and architecture alongside the changes.
 

@@ -1,5 +1,84 @@
 # Seat Occupancy — Buyer Names and Layout Search
 
+## Search block notes
+
+1. Open **Seat Occupancy → View Layout** for a session with a saved block note. Search for part of the note using mixed case and extra spaces.
+2. Confirm the matching chair stays purple with a gold outline. Check that the result row shows the seat number, **BLOCKED** status and the saved note.
+3. Search a buyer or registrant name, then try an unmatched phrase. Clear the field and verify the highlights and dimming disappear.
+
+## Visible block notes
+
+1. Open **Seat Occupancy → View Layout** for a competition session with blocked chairs. Check that each purple chair shows its saved note below the seat number as soon as the layout loads, without hovering.
+2. In a test session, check a long or multiline note. Confirm the full text wraps within the seat caption and neighboring seat buttons stay aligned. If a blocked seat has no saved note, expect **Blocked (no note recorded)**.
+3. Check that booked chairs still show buyer names and that clicking a blocked chair opens its note editor. Change the note and select **Save note**. Check that the updated text appears and the chair stays purple. **Unblock seat** is a separate action with a confirmation.
+
+## Full-screen layout modal
+
+Updated 9 November 2026. Owner browser acceptance after the frontend update:
+
+1. Open **Seat Occupancy → View Layout**. Check the dialog fills the available browser width and height with no centered 1200px limit or outer top/bottom gap. Resize the browser, and check a narrow/mobile viewport: the session title may wrap without overlapping the close button.
+2. Scroll the dialog from availability and the paid assignment list through search and every tier map. The header/close control must remain visible. Search keeps its sticky position within the body. Wide seat rows must scroll horizontally with chair labels and buyer names intact.
+3. Check the loading view also uses the full-screen shell. Close, reopen, refresh and switch sessions/events: existing request-reset and stale-response guards should behave as before.
+4. In an authorized test session, open a block/unblock or checkout-lock release confirmation from the map. Confirm these remain their normal-sized dialogs above the layout, with the same validation and close/save guards. Cancel to return to the full-screen layout.
+5. Check search, availability, missing-seat rows and image downloads still work. Full-screen sizing must not change exported PNG dimensions/content, book/release seats, send email or contact Paper.id by itself.
+
+Verification uses JSX/CSS parsing and source review, with zero Seat Occupancy lint errors and its existing fetchData effect warning. No browser or build was launched. The class-scoped viewport/flex styles apply only to the layout modal; its body replaces the old nested 70vh scroll box.
+
+
+## Simple Taken and Available summary
+
+Updated 9 November 2026. After the frontend update, re-download a single-session PNG and a bulk ZIP:
+
+1. The header must show **Taken** and **Available** for each tier. For total 48 with verified availability 6, expect **Presto: Taken 42 · Available 6**. Taken includes every unavailable slot, including holds and operational blocks; it is not restricted to paid bookings or numbered-chair ownership.
+2. Confirm there are no amber sidebar panels, unnumbered symbols, amber legend item, pending/expired/unresolved explanation or assignment disclaimer. Venue/session/snapshot metadata, numbered-chair colours and the original Presto/Allegro/Not available legend remain.
+3. Check empty and sold-out tiers show zero explicitly. Over-capacity demand still produces Available 0 and Taken equal to the tier's total, never a negative or excessive physical count.
+4. Check both venue sizes. The header and legend must fit above the exported tier grids, and buyer names and block notes must fit beneath their chairs.
+5. Refresh after an authorized booking/block/assignment change and re-export. Availability still comes from the existing sale-capacity calculation. The layout's paid-only **People needing seat assignment** list is separate and need not equal Taken. Previously downloaded files retain their old design.
+
+## People needing seat assignment
+
+Updated 8 November 2026. Owner browser acceptance for **Seat Occupancy → View Layout**:
+
+1. Open a competition session containing paid unassigned and partially assigned bookings. Below availability, check the new list shows buyer, saved registrant, Booking ID, purchased tickets, assigned count and **Still needed**. For three competition tickets with one saved assigned chair, expect **Assigned 1**, **Still needed 2**. Check the booking and outstanding-seat totals, alphabetical buyer order and five-row pagination.
+2. Confirm only the open event/venue/date/session appears. Fully assigned bookings, pending/expired/failed/canceled/archived purchases, documentation-only, Masterclass-only and free-seating/orchestra bookings must be absent. Mixed competition/Masterclass purchases count only competition tickets. Pending holds remain in capacity above and do not enter this paid-only list. A performer timetable assignment without paid tickets must not create a row.
+3. Check legacy buyer names, missing buyer/registrant metadata and multiple bookings for one buyer: each Booking ID remains separate. Missing buyers say **Buyer not recorded**; missing registrants show a dash. Counts follow saved selected-seat IDs, not physical-chair reconciliation.
+4. In **Public Customers**, find a listed Booking ID, expand it and use **Assign Missing Seats** in the normal authorized test workflow. Refresh the layout: the remaining count decreases, and a fully assigned booking disappears. Map names/highlighting and ticket availability must still work. Assignment itself does not release paid sale capacity.
+5. Switch sessions/events or close the modal during loading. No previous list may appear in the next layout. Refresh must reload the list. A session with no eligible bookings shows the explicit no-work message.
+6. With a controlled denied/offline session-booking query, check the list shows **The seat assignment list could not be verified**, not a false empty list. Independent capacity/map data may still load. Restore access and refresh to recover. No background writes, assignment action or email should result from opening/paging this list.
+
+Automated checks cover eligibility, session isolation, paid status variants, partial/full assignments, mixed tickets, legacy identity and source immutability. Browser/live Firestore acceptance remains manual; no browser or build is launched by the agent.
+
+## Buyer names and block notes in bulk images
+
+Updated 13 November 2026. Use **Download All Session Images** and extract the ZIP.
+
+1. Open a PNG from each venue. Confirm the venue map and its legend appear above the color-coded grids. Compare the tier order, stage, row letters, descending chair numbers and aisle spacing with **View Layout**. Check that the widest row fits.
+
+2. Compare a booked, reserved and checkout-held chair with View Layout. Confirm the buyer name sits directly below the number, including the current checkout holder for a locked chair. Check that available chairs have blank captions. In a sold-out tier, compare the white available chairs in the lower grid with the upper map and header, which show sale availability.
+
+3. Check that purple chairs show their saved block notes. Use a long name and a multiline note with punctuation to check wrapping, row spacing and the bottom of the PNG. Check the missing-detail captions **Buyer not recorded** and **Blocked (no note recorded)**.
+
+4. Open **View Layout → Download image** and compare the map, header and legend against the bulk PNG. The single-session download contains the venue map only.
+
+## Amber reservations awaiting seat assignment
+
+**Retired on 9 November 2026.** Amber reservation panels/symbols were replaced by the [simple Taken and Available summary](#simple-taken-and-available-summary). Older PNGs retain their original design; re-export to verify the current behavior.
+
+## Download all session images
+
+Added 26 October 2026. The overview toolbar now includes **Download All Session Images**, using the same venue-SVG prerequisites as the single-image download below.
+
+Owner manual acceptance:
+
+1. Select an event with generated competition layouts and click **Download All Session Images** above the table. Confirm progress appears and one event-named ZIP downloads. Extract it: the PNG count must equal all generated sessions across every overview page, excluding ungenerated sessions.
+2. Check filenames: each has a distinct numbered prefix plus venue/date/stored-time information. Check a PNG from each venue/session: map, tier counts, grey unavailable seats, display-time header and WIB timestamp follow the single-image rules. A sold-out tier must be grey even for unassigned chairs.
+3. Compare a bulk image with **View Layout → Download image** at the same inventory state. Both use the same drawing and availability logic. Bulk preparation should not open/change the layout dialog or clear its search. Check the [tier grids beneath the venue map](#buyer-names-and-block-notes-in-bulk-images).
+4. Cancel during preparation. No ZIP should be saved, and a new batch can be started. Switch events or leave during preparation/packaging: no stale archive should download, and new-event controls reset. Overview Refresh is disabled while preparing.
+5. In a test environment, fail one session's capacity read or use a map missing a seat ID. Confirm the error identifies the venue/date/time, progress resets and no incomplete ZIP is saved. Restore the fixture and retry. Single-image errors remain separate.
+6. Select an event with no generated layouts: the bulk button is disabled. Confirm the overview, lookup, single-image download and authorized seat actions still work.
+
+Verification: **32 focused tests pass** across bulk export (7), existing snapshot logic (12) and capacity logic (13). Bulk checks cover sessions beyond pagination, ungenerated exclusions, unique names, real ZIP contents, per-venue SVG caching, separate session inventory, failure identity/no partial archive, snapshot validation and cancellation during loading/rendering. Batch tests substitute PNG rendering; real canvas/download behavior and deployed SVG/API access remain manual. Changed-file lint has zero errors and one existing hook-dependency warning; the running frontend compiler reports warnings without errors.
+
 ## Download image
 
 Added 26 October 2026. Owner manual acceptance:

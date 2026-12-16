@@ -4,6 +4,15 @@ This context defines the language used for competition registration, jury assess
 
 ## Language
 
+**Seat upgrade balance**:
+The combined additional payment due when one or more paid competition tickets move to higher tiers, adding each destination tier's current venue price minus that ticket's saved price. Staff confirm receipt of this payment outside APCS.
+
+**Staff seat change**:
+Replacing a chair previously assigned by staff to a paid competition booking in its existing performance session. Buyer-selected chairs remain protected even when the booking also contains staff-assigned chairs; a same-tier replacement has no extra payment.
+
+**Staff seat upgrade**:
+Moving a staff-assigned competition ticket and its chair to a higher seating tier within the same performance session. Several chairs may move together, with the total ticket quantity preserved and their additional payments combined into a Seat upgrade balance.
+
 **Verified late-payment recovery**:
 Staff confirmation of a payment received for an expired booking, restoring its original tickets and seats only when those places can still be honored. Conflicting seats or uncertain capacity require separate staff review; payment verification alone does not authorize taking another customer's place.
 _Avoid_: Status override, forced payment, seat block
@@ -140,7 +149,7 @@ Staff manually verify the booking ID at entry; a public-ticket QR code is not re
 _Avoid_: Mandatory QR check-in
 
 **Ticket redemption**:
-Staff handing over some or all tickets covered by a paid booking for a particular session. Performance and orchestra tickets are redeemed independently; redemption is distinct from payment, seat allocation and a stated intention to attend.
+Staff handing over some or all tickets covered by a paid booking. The orchestra session for performance-linked tickets and shared performer places may be arranged outside APCS and is optional for handover. Performance and orchestra tickets are redeemed independently; redemption is distinct from payment, seat allocation and a stated intention to attend.
 _Avoid_: Mark paid, attendance confirmation
 
 **Shared performer allowance**:
@@ -150,6 +159,10 @@ _Avoid_: Performer bonus per booking
 **Venue layout lock**:
 The point at which any numbered seat exists for a venue and its rows, capacities and ticket tiers can no longer be edited. Publication alone does not trigger the lock. Venue name and image remain editable.
 _Avoid_: Publication lock, only occupied seats lock
+
+**Imported orchestra booking**:
+An orchestra-only ticket purchase fully paid outside APCS and recorded by staff for confirmation and event-day redemption. It has a purchased category, quantity, orchestra session and actual total paid.
+_Avoid_: Documentation-only customer
 
 **Selling event**:
 The event currently open to new ticket purchases through the public APCS ticket page. At most one event can sell at a time. Other events can be prepared and their existing bookings can still be serviced.
