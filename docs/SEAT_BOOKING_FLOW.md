@@ -1,5 +1,11 @@
 # Seat Booking and Ticketing Flow Architecture
 
+## 2026-12-17 — Venue images on S3
+
+Venue Settings sends new venue images to the authenticated `POST /venue-settings/image` endpoint. The API validates SVG, JPEG, PNG, WebP or GIF up to 2 MB and writes the file to `apcs-media/venues/` in the APCS media S3 bucket. The editor previews the returned HTTPS URL. Saving the venue stores it in `events/{eventId}.venues[].imageUrl`, which the public booking page uses to display the floor plan.
+
+Single-session and bulk Seat Occupancy PNG exports use the existing admin seat-map API. It reads either an S3 venue URL or a previously saved Firebase Storage URL, then returns the SVG for the existing seat-ID and availability checks. See [the seat map contract](SEAT_MAP_SVG_CONTRACT.md) and [the S3 configuration](architecture.md#apcs-public-media-on-s3).
+
 ## 2026-12-15 — General admission and event isolation
 
 A Gala cart uses the configured event venue, date and time with the admission ticket tier. Checkout rechecks the selling event, sale revision, product, price and admission cap inside the same transaction that reserves quantity. General admission never locks numbered seats or creates orchestra entitlements. The existing provider-confirmed expiry and staff release use the booking’s saved admission reservation. Payment after a switch still applies to the booking’s original event. See the [two-event rehearsal](GALA_GENERAL_ADMISSION_WALKTHROUGH.md).

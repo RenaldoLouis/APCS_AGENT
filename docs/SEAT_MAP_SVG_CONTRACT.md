@@ -4,7 +4,7 @@ Added 26 October 2026. **Seat Occupancy → View Layout → Download image** dra
 
 ## Rules
 
-1. The file is an SVG with a `viewBox`, uploaded through **Venue Settings → Venue Image**. Firebase Storage then serves it as `image/svg+xml`.
+1. The file is an SVG with a `viewBox`, uploaded through **Venue Settings → Venue Image**. New uploads are served from S3 as `image/svg+xml`.
 2. Every numbered seat shape (`rect` or `path`) has `id="<row><number>"`, for example `id="A4"`. Row letters and numbers match the venue's saved rows in Venue Settings (`seatConfig`).
 3. Every seat number `<text>` has `id="<row><number>-num"`, for example `id="A4-num"`.
 4. Seats are drawn in their tier colour. A seat may be drawn grey only when the team keeps it out of sale for the whole event, and it must then be blocked in **every** session of the venue (**Seat Occupancy → View Layout → Block seat**). The download never recolours a seat, so a drawn-grey seat stays grey; if it were available in a session, the image would hide a seat that the public seat picker still sells. Never draw sold seats grey: the download greys them from live data.
@@ -43,12 +43,12 @@ Replacing the image in **Venue Settings** is safe after seats are generated and 
 - Only the image changes. Venue Settings sends an image-only save (`/metadata`, label and image) when the seat rows are unchanged; a test with the live Behring and Titan rows confirmed the form returns them unchanged. Editing rows instead is refused once seats exist, without writing anything.
 - The save is a transaction on `events/{eventId}` that replaces only that venue's `label` and `imageUrl`. Sessions, seat rows, `competitionScheduleState`, seat documents, ticket capacity, bookings and session assignments are untouched. Publishing keeps `imageUrl` (`{ ...venue, sessions }`). A checkout or planning transaction that reads the event at the same instant waits or retries automatically.
 - Checkout, payments, emails, seat assignment and redemption never read `imageUrl`. Only the public booking page (display) and **Download image** do.
-- Uploads get a new Storage file name and old files are never deleted, so a buyer who opened the page before the change still sees the old image; new page loads show the new one (no caching).
+- Each upload gets a new S3 object URL. Existing files remain available at their saved URLs, and new page loads use the newly saved URL.
 - Keep the venue name unchanged: emails and pages show it.
 
 ## What the download does
 
-- Reads the SVG through the admin-only `GET /api/v1/apcs/venue-settings/:eventId/:venueId/seat-map`. Firebase Storage sends no CORS headers, so the browser cannot read the file itself.
+- Reads the SVG through the admin-only `GET /api/v1/apcs/venue-settings/:eventId/:venueId/seat-map`. The endpoint accepts the configured S3 venue URLs and older Firebase Storage URLs, so exports work without a bucket CORS rule.
 - Greys a seat when its status is `booked`, `reserved`, `locked` or `blocked`, or when its tier has no tickets left in **Actual ticket availability**. Tickets bought without a seat number use tier capacity, so free-looking chairs of a sold-out tier are not available.
 - Adds the venue, date, display time (WIB), tickets left per tier, snapshot time and a legend, then saves a PNG at twice the SVG size, for example `Behring-Theatre_2026-11-14_11-05-13-20_seats.png`.
 - Stops with a message instead of drawing a misleading map when the SVG misses a seat, the image is not an SVG, or availability could not be loaded.

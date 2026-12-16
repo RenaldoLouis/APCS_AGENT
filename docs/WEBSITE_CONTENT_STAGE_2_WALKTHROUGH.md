@@ -9,7 +9,7 @@ All paths are relative to `/api/v1/apcs/website-content`.
 | GET / | Public | Only the current published content, with an empty object before the first publish. |
 | GET /admin | Firebase admin whitelist | Draft, published snapshot, revision and previous-version availability. |
 | POST /admin | Firebase admin whitelist | Save a draft, publish the submitted content, or restore the previous publish. Sends `action`, `revision` and `content` for save or publish. A stale revision returns 409. Invalid input returns 400. |
-| POST /admin/image | Firebase admin whitelist | Upload a bounded JPEG, PNG or WebP image and receive its HTTPS URL. Sends `type` and base64 `data`. |
+| POST /admin/image | Firebase admin whitelist | Upload a bounded JPEG, PNG or WebP image to S3 and receive its HTTPS URL. Sends `type` and base64 `data`. |
 
 An empty value falls back to the current site content. The editor displays those inherited values in the inputs without saving them as overrides. The featured event and jury lists use stable bundled image keys when an editor customizes the list. The sponsor list reads the same feed as Home. A configured empty list hides the corresponding collection. Draft changes require a publish before they appear in the public document. Restore swaps the two published versions and preserves the saved draft.
 
@@ -24,7 +24,9 @@ Use an APCS test environment with the updated frontend, backend and Firestore ru
 5. Select **Save Draft**, reopen the editor and verify the draft is present. Select **Publish** and verify Home, Landing, navigation and footer in a separate public tab. Confirm Landing redirects automatically. On desktop and mobile, confirm the previewed visuals and public navigation match.
 6. Select **Restore Previous** and verify the public site returns to the prior content while the saved draft remains available. Try saving from a second editor tab with an older revision and verify that it asks you to reload.
 7. In **System Settings → Copyright Configuration**, verify the legacy copyright can be saved and reloaded. A published bilingual copyright in **Website Content** takes precedence on the public site.
-8. Try a JPEG, PNG or WebP image up to 700 KB. Verify sponsor uploads return a URL under the S3 `sponsorlogo/website-content/` location and general website image uploads use Firebase Storage. Check the image renders in the corresponding page after publishing. Try an invalid URL and an oversized image and verify they are rejected.
+8. Try a JPEG, PNG or WebP image up to 700 KB. Verify sponsor uploads return a URL under the S3 `sponsorlogo/website-content/` location and general website image uploads return an HTTPS URL under the APCS media bucket’s `apcs-media/website/` prefix. Check the image renders in the corresponding page after publishing. Try an invalid URL and an oversized image and verify they are rejected.
+
+For a local general image upload, configure a separate test bucket using `APCS_MEDIA_S3_BUCKET`. Existing published or restored Firebase image URLs continue to load. See the [media configuration](architecture.md#apcs-public-media-on-s3).
 
 For a local sponsor upload, run the API with `APCS_FIRESTORE_MODE=emulator` and the configured AWS upload credentials. The file goes to the real S3 bucket and its URL is publicly readable. Draft and publish actions update the local Firestore snapshot. Upload a large logo and confirm it fits inside a 96 × 64 px thumbnail in both the modal and the sponsor list. Use **Save Draft** and **Preview edits** to check the uploaded logo. [Local development setup](LOCAL_FIRESTORE.md).
 

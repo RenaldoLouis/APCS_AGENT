@@ -1,5 +1,9 @@
 # APCS Ticketing System Guide
 
+## 2026-12-17 — Upload and view venue images
+
+In **Venue Settings**, add or edit a venue, select **Upload Image**, and choose an SVG, JPEG, PNG, WebP or GIF up to 2 MB. Use an SVG that meets the [seat map contract](SEAT_MAP_SVG_CONTRACT.md) when staff need PNG exports. After the S3 upload completes, confirm the preview and select **Save Venue**. Reopen the venue to confirm the saved image, then check the public ticket page's seat picker and **Seat Occupancy → View Layout → Download image**. **Download All Session Images** reads the same SVG. Venues with previously saved Firebase URLs continue to display and export from those URLs.
+
 ## 2026-12-15 — General admission and event isolation
 
 Prepare Gala from a general-admission draft, then open it from **Ticket sales**. Paper.id and bank transfer use the same capacity pool. Review paid bookings, exports and redemption under the Gala event ID. Use the [Gala walkthrough](GALA_GENERAL_ADMISSION_WALKTHROUGH.md) for setup, checkout and the competition cross-check.

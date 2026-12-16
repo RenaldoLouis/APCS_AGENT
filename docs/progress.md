@@ -4,6 +4,10 @@
 
 Webpack can reload the Firebase module while the browser still holds the initialized app. Development reloads reuse that app and skip reattaching the Firestore emulator. This prevents Firebase option changes from leaving Analytics and the API module unavailable on Home and Admin Dashboard.
 
+## 2026-12-17 — Venue and website image uploads use S3
+
+New general Website Content images and Venue Settings images use the APCS media S3 bucket. Published website pages and the public ticket map display the stored URLs. Seat Occupancy PNG exports accept S3 and older Firebase venue URLs. The [media configuration](architecture.md#apcs-public-media-on-s3) documents the bucket permissions and test environment.
+
 ## 2026-12-17 — Retired frontend Firebase Hosting configuration
 
 Removed the GitHub Actions workflows for live and preview Firebase Hosting deploys and the frontend Hosting configuration. Production web hosting uses the manual Rumahweb cPanel process.
