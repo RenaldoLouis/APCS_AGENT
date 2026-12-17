@@ -1,5 +1,13 @@
 # APCS Ticketing System Guide
 
+## 2026-12-17 — Documentation-only checkout and sales reporting
+
+On the public competition booking page choose **Public Buyer → Buy Documentation Only**. This appears during public sales when the event has a positive whole-rupiah price for add-on ID `documentation`. Select the registered performer, enter buyer contact details and review the assigned performance and price. Pay through Paper.id or follow the international PayNow or transfer instructions. The receipt covers one performance and includes no tickets, seats or orchestra places.
+
+In **Public Customers**, choose **Documentation Only**, **Tickets + Documentation** or **All Documentation Purchases** under booking type. Select **Paid** to hide unpaid rows. Summary figures cover paid matches across all pages after search and filters. Unique buyer emails ignore case and missing addresses. Repeat orders count separately. Offline records count toward purchases only.
+
+Known revenue uses saved documentation subtotals. For older orders with only documentation as an extra, subtract saved ticket prices from the order total. Unclear prices, upgrades and mixed extras without a saved subtotal are reported separately. The table and exports retain the full order amount for bundles. Online documentation-only exports show zero tickets and the paid amount. Staff-entered offline rows have no amount. Use the normal manual confirmation action only after verifying transfer proof.
+
 ## 2026-12-17 — APCS 2027 coming-soon announcements
 
 When registration is closed, **Register** shows **APCS 2027** and **Coming soon.** The desktop homepage announcement shows **APCS Competition 2027** and **Coming soon. Stay tuned.** when enabled. Edit the notices in **System Settings** or publish overrides in **Website Content**. Use **Ticket sales** separately when preparing an event for ticket checkout.

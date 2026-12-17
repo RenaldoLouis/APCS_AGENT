@@ -1,5 +1,9 @@
 # APCS Project — Progress Tracker
 
+## 2026-12-17 — Documentation-only checkout and sales reporting
+
+Added performer-linked public documentation checkout without admission, documentation payment messages and three Public Customers filters with paid counts, unique buyer emails and known documentation revenue. Kept offline records separate and excluded documentation-only orders from ticket benefits and ticket announcements.
+
 ## 2026-12-17 — Custom country labels for About profiles
 
 Admins can choose preset countries or type custom labels and press Enter in the Website Content editor for jurists, guest artists and ensembles. Drafts and published profiles preserve both. About displays preset flags and custom labels as text.

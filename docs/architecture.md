@@ -1,5 +1,11 @@
 # APCS Project — Architecture & Data Structure
 
+## 2026-12-17 — Documentation-only checkout and sales reporting
+
+Online orders use the existing event-scoped `publicBookings` and `ticketCheckoutKeys` collections. A version 2 `bookingType: documentation_only` order stores the verified registrant ID, name and assigned competition slot, buyer contact, one `documentation` add-on, IDR total and payment lifecycle. It has `seatingMode: none`, empty tickets and seat arrays, zero performer and orchestra places and a null capacity reservation. The safe status response adds `documentationOnly: true` for these orders. New bookings containing this add-on also save `documentationAmount` at checkout, including bundles.
+
+Staff-entered offline payments retain `documentationCustomers.recordType: documentation_only`. They have no recorded price or buyer email. Keep their editor and identity separate from payable web orders. No migration or new collection is required.
+
 ## 2026-12-15 — General admission and event isolation
 
 Managed Gala events store `ticketSaleSetup.preset = general_admission` and an admission map with venue ID, date, time, cap and price. A single `ticketCapacity` counter uses the existing event/venue/date/session key and the `admission` tier. Bookings store the event, display title, price snapshot, `bookingType/seatingMode: general_admission` and `capacityReservation`. Draft edits preserve prepared venue/date/time and validate the cap against occupied capacity. Registration reads the registration event and open status from `systemSettings/global` in its write transaction, independently of the ticket sale selector. Gala redemption uses the existing primary booking claim and an admission-only entitlement. No new collection or composite index is required. See the [walkthrough](GALA_GENERAL_ADMISSION_WALKTHROUGH.md).

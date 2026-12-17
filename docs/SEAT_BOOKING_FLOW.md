@@ -1,5 +1,13 @@
 # Seat Booking and Ticketing Flow Architecture
 
+## 2026-12-17 — Documentation-only checkout and sales reporting
+
+Public Buyer → Buy Documentation Only uses the public performance roster. The assigned competition slot comes from the selection. The details and review screens skip tier selection and the seat map. Existing sale, event revision, competition readiness, eligibility, venue and assignment checks apply. General admission and orchestra sessions cannot use this path.
+
+The server requires a registered performer, no tickets or seats, and exactly one `documentation` item at the positive configured IDR price. The price is checked against the displayed amount and rechecked in the transaction alongside the assignment. Retry keys distinguish the price and product. Ordinary purchases still require tickets. No capacity counter, seat ownership, winner claim, performer benefit or orchestra allocation is created.
+
+Paper.id uses the normal invoice, expiry and payment verification flow. Staff can confirm a manual order without a capacity record only after the server checks its documentation fields and amount. Payment emails and receipts confer no admission. Exclude these orders from ticket announcements, redemption and the paid-admission check for performer attendance. New bundled orders store their documentation subtotal separately. Public Customers combines online and offline rows for reporting while preserving distinct payment and edit actions.
+
 ## 2026-12-17 — APCS 2027 public registration notice
 
 The closed registration view reads `systemSettings/global.isRegistrationEnabled` through DataContext. While registration is closed, the default announcement is **APCS 2027** and **Coming soon.** Published Website Content takes precedence over the System Settings copy. The homepage announcement uses the same presentation-only override order. Ticket sales and checkout continue to use their existing event selection and readiness controls.
