@@ -1,5 +1,9 @@
 # APCS Ticketing System Guide
 
+## 2026-12-17 — APCS 2027 coming-soon announcements
+
+When registration is closed, **Register** shows **APCS 2027** and **Coming soon.** The desktop homepage announcement shows **APCS Competition 2027** and **Coming soon. Stay tuned.** when enabled. Edit the notices in **System Settings** or publish overrides in **Website Content**. Use **Ticket sales** separately when preparing an event for ticket checkout.
+
 ## 2026-12-17 — Upload and view venue images
 
 In **Venue Settings**, add or edit a venue, select **Upload Image**, and choose an SVG, JPEG, PNG, WebP or GIF up to 2 MB. Use an SVG that meets the [seat map contract](SEAT_MAP_SVG_CONTRACT.md) when staff need PNG exports. After the S3 upload completes, confirm the preview and select **Save Venue**. Reopen the venue to confirm the saved image, then check the public ticket page's seat picker and **Seat Occupancy → View Layout → Download image**. **Download All Session Images** reads the same SVG. Venues with previously saved Firebase URLs continue to display and export from those URLs.

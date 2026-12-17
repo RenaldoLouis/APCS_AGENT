@@ -28,7 +28,7 @@ Use an APCS test environment with the updated frontend, backend and Firestore ru
 
 For a local general image upload, configure a separate test bucket using `APCS_MEDIA_S3_BUCKET`. Existing published or restored Firebase image URLs continue to load. See the [media configuration](architecture.md#apcs-public-media-on-s3).
 
-For a local sponsor upload, run the API with `APCS_FIRESTORE_MODE=emulator` and the configured AWS upload credentials. The file goes to the real S3 bucket and its URL is publicly readable. Draft and publish actions update the local Firestore snapshot. Upload a large logo and confirm it fits inside a 96 × 64 px thumbnail in both the modal and the sponsor list. Use **Save Draft** and **Preview edits** to check the uploaded logo. [Local development setup](LOCAL_FIRESTORE.md).
+For a local sponsor upload, run the API with `APCS_FIRESTORE_MODE=emulator` and the configured AWS upload credentials. The file goes to the real S3 bucket and its URL is publicly readable. Draft and publish actions update the local Firestore snapshot. Upload a large white logo with a transparent background and confirm it fits inside a 96 × 64 px thumbnail and is visible against black in both the modal and the sponsor list. Use **Save Draft** and **Preview edits** to check the uploaded logo. [Local development setup](LOCAL_FIRESTORE.md).
 
 In the test environment, check that the preview iframe can load the same-origin Home route. Editable website title and description update in the browser after the app loads. The server still serves the existing static metadata to clients that only read the HTML shell.
 

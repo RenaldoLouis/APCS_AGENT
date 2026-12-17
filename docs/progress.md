@@ -1,5 +1,21 @@
 # APCS Project — Progress Tracker
 
+## 2026-12-17 — Custom country labels for About profiles
+
+Admins can choose preset countries or type custom labels and press Enter in the Website Content editor for jurists, guest artists and ensembles. Drafts and published profiles preserve both. About displays preset flags and custom labels as text.
+
+## 2026-12-17 — Black backgrounds for sponsor logo previews
+
+The Website Content sponsor list and Add sponsor modal show logo thumbnails on black so white logos remain visible.
+
+## 2026-12-17 — Website Content tests in the root push check
+
+The Website Content tests disable editor animations during rendering and use field labels and logo alt text to find the controls under test. The bulk upload scenario checks that successful uploads follow the bundled sponsor list and are saved only when staff click **Save Draft**. The root pre-push hook passed all 615 frontend tests, 45 backend tests, and 14 backend script tests.
+
+## 2026-12-17 — APCS Competition 2027 announcements
+
+The desktop homepage announcement now defaults to **APCS Competition 2027** and **Coming soon. Stay tuned.** The closed registration page defaults to **APCS 2027** and **Coming soon.** Both use the existing admin content settings.
+
 ## 2026-12-17 — Firebase initialization during development refresh
 
 Webpack can reload the Firebase module while the browser still holds the initialized app. Development reloads reuse that app and skip reattaching the Firestore emulator. This prevents Firebase option changes from leaving Analytics and the API module unavailable on Home and Admin Dashboard.

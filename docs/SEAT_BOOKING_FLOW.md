@@ -1,5 +1,9 @@
 # Seat Booking and Ticketing Flow Architecture
 
+## 2026-12-17 — APCS 2027 public registration notice
+
+The closed registration view reads `systemSettings/global.isRegistrationEnabled` through DataContext. While registration is closed, the default announcement is **APCS 2027** and **Coming soon.** Published Website Content takes precedence over the System Settings copy. The homepage announcement uses the same presentation-only override order. Ticket sales and checkout continue to use their existing event selection and readiness controls.
+
 ## 2026-12-17 — Venue images on S3
 
 Venue Settings sends new venue images to the authenticated `POST /venue-settings/image` endpoint. The API validates SVG, JPEG, PNG, WebP or GIF up to 2 MB and writes the file to `apcs-media/venues/` in the APCS media S3 bucket. The editor previews the returned HTTPS URL. Saving the venue stores it in `events/{eventId}.venues[].imageUrl`, which the public booking page uses to display the floor plan.

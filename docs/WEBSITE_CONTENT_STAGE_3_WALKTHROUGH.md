@@ -6,7 +6,8 @@ Use an APCS test environment with the matching frontend and backend. Sign in wit
 
 1. Open **About**. Confirm the existing story, founder information, Achievers call to action and contact invitation show their current values. The Indonesian language option in preview uses Indonesian text or the current source value for copy that was previously shared.
 2. Open **About guest artists**, **About guest ensembles** and **About notable jurists**. Confirm the existing names, portraits, flags, roles and jurist copy. Move an entry up or down, edit a role or quote, and upload a test replacement portrait. Remove an entry in the draft and use **Use existing content** to restore the original list.
-3. Select **Preview edits → About**. Compare the existing profile layouts with the edited draft in English and Indonesian. Check the Achievers and Contact links. Save a draft and verify a separate public tab still shows the currently published About page.
+3. In a profile's country field, choose a preset and type a custom label such as **New Zealand**, then press Enter. Save the draft and reload saved content to confirm both entries persist.
+4. Select **Preview edits → About**. Confirm that the preset displays its flag and the custom label displays as text. Compare the edited draft in English and Indonesian and check the Achievers and Contact links. Verify a separate public tab still shows the currently published About page.
 
 ## Contact Us
 
